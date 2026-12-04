@@ -2,10 +2,10 @@
 Contributors: FARAZFRANK, awordpresslife, razipathhan, hanif0991, muhammadshahid, fkfaisalkhan007, sharikkhan007, zishlife
 Author: FARAZFRANK
 Tags: slider, image slider, responsive slider, photo gallery, carousel
-Requires at least: 4.9
+Requires at least: 5.6
 Tested up to: 7.1
-Requires PHP: 7.0
-Stable tag: 4.0.1
+Requires PHP: 7.4
+Stable tag: 4.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ultimate-responsive-image-slider
@@ -218,6 +218,18 @@ The Free version includes Layout 3 (bottom thumbnail slider), Vimeo videos, resp
 
 == Changelog ==
 
+= 4.0.3 =
+* Release date: December 3, 2026
+* Fix: Resolved `Uncaught SyntaxError: Invalid or unexpected token` (`&#038;&#038;`) on WordPress Block Themes (such as Twenty Twenty-Five) by registering frontend assets inside `uris_shortcode()` and enqueuing slider initialization scripts via `wp_add_inline_script()` in the footer, completely bypassing `wptexturize()` and `wpautop()`.
+* Compliance: Synchronized `Requires at least: 5.6` and `Requires PHP: 7.4` across `readme.txt`, `README.md`, and `ultimate-responsive-image-slider.php`, and resolved WordPress Plugin Check (`PCP`) constant prefix warnings on legacy compatibility aliases (`RIS_PLUGIN_URL`, `RIS_PLUGIN_DIR_PATH`).
+
+= 4.0.2 =
+* Release date: December 3, 2026
+* Feature: Added **Tablet Caption Box (≤ 1000px)** and **Mobile & Sidebar Caption Box (≤ 500px)** visibility toggles and custom Title/Description font size controls in **Typography & Buttons**.
+* Fix: Resolved caption box overflow and clipping in narrow sidebar and footer widgets by dynamically syncing `.sp-small-size` and `.sp-medium-size` container-width classes, enforcing `max-height` scroll containment, and refining edge offsets.
+* Fix: Fixed duplicate slider DOM ID collisions (`$GLOBALS['urisp_l3_instance_counts']`) when embedding the same slider multiple times on the same page (such as main content + sidebar/footer widgets).
+* Internationalization (i18n): Regenerated clean `ultimate-responsive-image-slider.pot` (`919` strings) from the Free codebase, removed legacy `.po`/`.mo` files containing empty `""` entries (fixing blank labels on non-English WordPress 6.5+/7.x sites), wrapped Vimeo/YouTube video type dropdown options in `esc_html_e()`, and added complete **Hindi (`hi_IN`)** translation (`ultimate-responsive-image-slider-hi_IN.po` / `.mo`).
+
 = 4.0.1 =
 * Release date: December 2, 2026
 * Feature: Added 1-click **Duplicate** (Clone Slider) functionality in the Free edition — available in the All Image Sliders **Actions** column and row actions, cloning slides, settings, and custom meta cleanly into Draft status with confirmation modal and success notice.
@@ -329,6 +341,12 @@ For the complete changelog of earlier versions, please visit our [website](https
 ---
 
 == Upgrade Notice ==
+
+= 4.0.3 =
+Important compatibility fix for WordPress Block Themes (prevents inline script syntax errors from wptexturize) and full WordPress Plugin Check header/compliance alignment.
+
+= 4.0.2 =
+Recommended update: adds Tablet and Mobile/Sidebar caption box visibility and font-size controls, fixes narrow widget caption overflow and duplicate slider instance IDs, and updates i18n with clean POT and complete Hindi (hi_IN) translation.
 
 = 4.0.1 =
 Recommended update: adds 1-click Duplicate slider cloning in Free, fixes slide caption card vertical stretching and max-width on wide sliders, enforces bottom thumbnail positioning in Free, and updates official plugin screenshots and documentation.

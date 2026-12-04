@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Responsive Image Slider 4.0.1\n"
+"Project-Id-Version: Ultimate Responsive Image Slider 4.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-responsive-image-slider\n"
 "Last-Translator: WP Frank <support@wpfrank.com>\n"
 "Language-Team: English <support@wpfrank.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02 13:48+0000\n"
+"POT-Creation-Date: 2026-12-03 11:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: URIS POT Generator\n"
 "X-Domain: ultimate-responsive-image-slider\n"
@@ -50,11 +50,11 @@ msgstr ""
 msgid "/* Global Custom CSS rules are available in Pro version. */&#10;.urisp-slider { margin-bottom: 30px; }"
 msgstr ""
 
-#: admin/settings.php:2237 admin/upgrade-to-pro.php:421
+#: admin/settings.php:2303 admin/upgrade-to-pro.php:421
 msgid "5 Designer Presets"
 msgstr ""
 
-#: admin/settings.php:2186 admin/upgrade-to-pro.php:370
+#: admin/settings.php:2252 admin/upgrade-to-pro.php:370
 msgid "7 Positions + Transparency"
 msgstr ""
 
@@ -74,7 +74,7 @@ msgstr ""
 msgid "Access Control & Role Permissions Delegation"
 msgstr ""
 
-#: admin/settings.php:1874 admin/upgrade-to-pro.php:58
+#: admin/settings.php:1940 admin/upgrade-to-pro.php:58
 msgid "Access Standard Hero Slider, Lightbox Popups (Layout 2), Bottom Thumbnails, Vertical Side Filmstrip (Layout 4), and 3D Perspective Carousel (Layout 5)."
 msgstr ""
 
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Accessibility & Dyslexia Presets"
 msgstr ""
 
-#: admin/settings.php:1185
+#: admin/settings.php:1251
 msgid "Action Buttons & Links (CTA & Read More)"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: admin/settings.php:532 admin/settings.php:2510
+#: admin/settings.php:532 admin/settings.php:2576
 msgid "Active"
 msgstr ""
 
@@ -126,11 +126,11 @@ msgstr ""
 msgid "Advanced Settings"
 msgstr ""
 
-#: admin/settings.php:1130
+#: admin/settings.php:1196
 msgid "Advanced Transitions (PRO)"
 msgstr ""
 
-#: admin/settings.php:1872 admin/upgrade-to-pro.php:56
+#: admin/settings.php:1938 admin/upgrade-to-pro.php:56
 msgid "All 5 Visual Architectures"
 msgstr ""
 
@@ -138,7 +138,7 @@ msgstr ""
 msgid "All Image Sliders"
 msgstr ""
 
-#: admin/settings.php:2117 admin/upgrade-to-pro.php:301
+#: admin/settings.php:2183 admin/upgrade-to-pro.php:301
 msgid "All Providers + Media Lib"
 msgstr ""
 
@@ -146,7 +146,7 @@ msgstr ""
 msgid "All slider configuration settings have been restored to their default values in this form. Please note: these changes will only be permanently saved when you click the \"Update\" button."
 msgstr ""
 
-#: admin/settings.php:3435
+#: admin/settings.php:3501
 msgid ""
 "All slider settings have been reset to default values!\n"
 "\n"
@@ -157,7 +157,7 @@ msgstr ""
 msgid "All Sliders"
 msgstr ""
 
-#: admin/settings.php:1616
+#: admin/settings.php:1682
 msgid "Allow images to open in Fancybox or LightGallery modals. (Native fullscreen mode is active above for Free)."
 msgstr ""
 
@@ -165,11 +165,11 @@ msgstr ""
 msgid "Allow images to upscale larger than their original resolution if container is bigger."
 msgstr ""
 
-#: admin/settings.php:1597
+#: admin/settings.php:1663
 msgid "Allow site visitors to scroll through slides with their mouse wheel. Available in Pro."
 msgstr ""
 
-#: admin/settings.php:1930 admin/upgrade-to-pro.php:114
+#: admin/settings.php:1996 admin/upgrade-to-pro.php:114
 msgid "Allow visitors to expand any image or video into a distraction-free, responsive full-screen modal with thumbnail scroller, zoom gesture, and keyboard nav."
 msgstr ""
 
@@ -177,7 +177,7 @@ msgstr ""
 msgid "Allows choosing whether WordPress loads Full (original), Large (1024px), or Medium Large (768px). Using Large dramatically speeds up page loading for heavy uploads."
 msgstr ""
 
-#: admin/settings.php:2347
+#: admin/settings.php:2413
 msgid "Also fill title"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgstr ""
 msgid "Are you sure you want to remove font: "
 msgstr ""
 
-#: admin/settings.php:3333
+#: admin/settings.php:3399
 msgid ""
 "Are you sure you want to reset all slider settings to their default values?\n"
 "\n"
@@ -246,11 +246,11 @@ msgid ""
 "Click Reset to apply default settings in this form, then click 'Update' to save permanently."
 msgstr ""
 
-#: admin/settings.php:1485
+#: admin/settings.php:1551
 msgid "Arrow / Icon BG Color"
 msgstr ""
 
-#: admin/settings.php:1481
+#: admin/settings.php:1547
 msgid "Arrow Color"
 msgstr ""
 
@@ -294,7 +294,7 @@ msgstr ""
 msgid "Auto-Syncing Content"
 msgstr ""
 
-#: admin/settings.php:2111 admin/upgrade-to-pro.php:295
+#: admin/settings.php:2177 admin/upgrade-to-pro.php:295
 msgid "Automatic HD Video Thumbnail & Title Retrieval"
 msgstr ""
 
@@ -314,11 +314,11 @@ msgstr ""
 msgid "Automatically populates slides from your existing WordPress database without manual uploading:"
 msgstr ""
 
-#: admin/settings.php:1916 admin/upgrade-to-pro.php:100
+#: admin/settings.php:1982 admin/upgrade-to-pro.php:100
 msgid "Automatically turn recent posts, specific categories, or WooCommerce products into live carousels with product prices, sale badges, and Add to Cart buttons."
 msgstr ""
 
-#: admin/settings.php:1204 admin/settings.php:1209 admin/settings.php:1214
+#: admin/settings.php:1270 admin/settings.php:1275 admin/settings.php:1280
 msgid "Available in Pro"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "Available in Pro version"
 msgstr ""
 
-#: admin/settings.php:2864
+#: admin/settings.php:2930
 msgid "Available in Pro version."
 msgstr ""
 
@@ -334,7 +334,7 @@ msgstr ""
 msgid "Avg. Click-Through Rate"
 msgstr ""
 
-#: admin/settings.php:1170
+#: admin/settings.php:1236
 msgid "Background Color Opacity"
 msgstr ""
 
@@ -350,39 +350,39 @@ msgstr ""
 msgid "Block Editor (Gutenberg Block)"
 msgstr ""
 
-#: admin/settings.php:1380 admin/settings.php:2369
+#: admin/settings.php:1446 admin/settings.php:2435
 msgid "Bold"
 msgstr ""
 
-#: admin/settings.php:1457
+#: admin/settings.php:1523
 msgid "Border Highlight (Default)"
 msgstr ""
 
-#: admin/settings.php:1540
+#: admin/settings.php:1606
 msgid "Bottom"
 msgstr ""
 
-#: admin/settings.php:1426
+#: admin/settings.php:1492
 msgid "Bottom (Default)"
 msgstr ""
 
-#: admin/settings.php:1113 admin/settings.php:1792
+#: admin/settings.php:1179 admin/settings.php:1858
 msgid "Bottom Center"
 msgstr ""
 
-#: admin/settings.php:1112 admin/settings.php:1793
+#: admin/settings.php:1178 admin/settings.php:1859
 msgid "Bottom Left"
 msgstr ""
 
-#: admin/settings.php:1114
+#: admin/settings.php:1180
 msgid "Bottom Right"
 msgstr ""
 
-#: admin/settings.php:1791
+#: admin/settings.php:1857
 msgid "Bottom Right (Recommended)"
 msgstr ""
 
-#: admin/settings.php:1133
+#: admin/settings.php:1199
 msgid "Bounce In [PRO]"
 msgstr ""
 
@@ -398,7 +398,7 @@ msgstr ""
 msgid "Brand Typography"
 msgstr ""
 
-#: admin/settings.php:1958 admin/upgrade-to-pro.php:142
+#: admin/settings.php:2024 admin/upgrade-to-pro.php:142
 msgid "Breathe cinematic life into static images with smooth pan-and-zoom motion effects, selectable intensity (Subtle, Medium, Dramatic), and custom durations."
 msgstr ""
 
@@ -410,7 +410,7 @@ msgstr ""
 msgid "Browse File"
 msgstr ""
 
-#: admin/settings.php:1859 admin/upgrade-to-pro.php:43
+#: admin/settings.php:1925 admin/upgrade-to-pro.php:43
 msgid "Built for photographers, agencies, and online stores who need peak performance, security, and aesthetics."
 msgstr ""
 
@@ -426,27 +426,27 @@ msgstr ""
 msgid "Bulk Select"
 msgstr ""
 
-#: admin/settings.php:1492
+#: admin/settings.php:1558
 msgid "Bullet Color"
 msgstr ""
 
-#: admin/settings.php:2375
+#: admin/settings.php:2441
 msgid "Bullet List"
 msgstr ""
 
-#: admin/settings.php:1681
+#: admin/settings.php:1747
 msgid "Burn permanent, high-quality text or graphic logo watermarks directly into your slider images with server-side caching."
 msgstr ""
 
-#: admin/settings.php:1223
+#: admin/settings.php:1289
 msgid "Button & Link Colors"
 msgstr ""
 
-#: admin/settings.php:1229
+#: admin/settings.php:1295
 msgid "Button Background / Link Color"
 msgstr ""
 
-#: admin/settings.php:1237
+#: admin/settings.php:1303
 msgid "Button Text Color"
 msgstr ""
 
@@ -458,11 +458,11 @@ msgstr ""
 msgid "Call To Action (CTA) Button:"
 msgstr ""
 
-#: admin/settings.php:2162 admin/upgrade-to-pro.php:346
+#: admin/settings.php:2228 admin/upgrade-to-pro.php:346
 msgid "Call-to-Action (CTA) Slide Buttons (5 Styles & Colors)"
 msgstr ""
 
-#: admin/settings.php:3453 includes/global-settings.php:1550 init.php:824
+#: admin/settings.php:3519 includes/global-settings.php:1550 init.php:824
 msgid "Cancel"
 msgstr ""
 
@@ -478,11 +478,11 @@ msgstr ""
 msgid "Caption Colors:"
 msgstr ""
 
-#: admin/settings.php:1101
+#: admin/settings.php:1167
 msgid "Caption Position"
 msgstr ""
 
-#: admin/settings.php:1368
+#: admin/settings.php:1434
 msgid "Caret"
 msgstr ""
 
@@ -490,11 +490,11 @@ msgstr ""
 msgid "Categories (Pro)"
 msgstr ""
 
-#: admin/settings.php:1110
+#: admin/settings.php:1176
 msgid "Center"
 msgstr ""
 
-#: admin/settings.php:1794
+#: admin/settings.php:1860
 msgid "Center (Maximum Security)"
 msgstr ""
 
@@ -502,7 +502,7 @@ msgstr ""
 msgid "Check Live Preview"
 msgstr ""
 
-#: admin/settings.php:1362
+#: admin/settings.php:1428
 msgid "Chevron"
 msgstr ""
 
@@ -554,19 +554,19 @@ msgstr ""
 msgid "Choose Slider"
 msgstr ""
 
-#: admin/settings.php:1354
+#: admin/settings.php:1420
 msgid "Choose the icon style for previous and next navigation arrows."
 msgstr ""
 
-#: admin/settings.php:1193
+#: admin/settings.php:1259
 msgid "Choose the shape and design for action buttons and links."
 msgstr ""
 
-#: admin/settings.php:1548
+#: admin/settings.php:1614
 msgid "Choose what content to display inside navigation boxes in Layout 5."
 msgstr ""
 
-#: admin/settings.php:1786
+#: admin/settings.php:1852
 msgid "Choose where the watermark appears on the image (7 precision anchor positions)."
 msgstr ""
 
@@ -574,7 +574,7 @@ msgstr ""
 msgid "Choose whether clicking the slide opens the link on the entire slide image or only when clicking the CTA button."
 msgstr ""
 
-#: admin/settings.php:1711
+#: admin/settings.php:1777
 msgid "Choose whether to stamp custom copyright text or a graphic PNG logo watermark."
 msgstr ""
 
@@ -594,11 +594,11 @@ msgstr ""
 msgid "Cinematic slow pan and zoom animation on active slide images."
 msgstr ""
 
-#: admin/settings.php:1340
+#: admin/settings.php:1406
 msgid "Circle"
 msgstr ""
 
-#: admin/settings.php:1306
+#: admin/settings.php:1372
 msgid "Circle Bullets"
 msgstr ""
 
@@ -638,7 +638,7 @@ msgstr ""
 msgid "Click \"Purge Watermark Cache\" whenever you change your logo or font size to instantly regenerate all watermarked images."
 msgstr ""
 
-#: admin/settings.php:2351
+#: admin/settings.php:2417
 msgid "Click Fetch Thumbnail to download the YouTube/Vimeo cover, or Revert to restore your original uploaded image."
 msgstr ""
 
@@ -658,7 +658,7 @@ msgstr ""
 msgid "Click to Live Preview"
 msgstr ""
 
-#: admin/settings.php:1143
+#: admin/settings.php:1209
 msgid "Colors & Background Opacity"
 msgstr ""
 
@@ -678,11 +678,11 @@ msgstr ""
 msgid "Community & Support"
 msgstr ""
 
-#: admin/settings.php:2256 admin/upgrade-to-pro.php:440
+#: admin/settings.php:2322 admin/upgrade-to-pro.php:440
 msgid "Community Forums"
 msgstr ""
 
-#: admin/settings.php:1985 admin/upgrade-to-pro.php:169
+#: admin/settings.php:2051 admin/upgrade-to-pro.php:169
 msgid "Compare side-by-side what is included in the Free version versus the full Pro edition."
 msgstr ""
 
@@ -710,15 +710,15 @@ msgstr ""
 msgid "Configure button style (Filled, Outline, Minimal), button background color, text color, and hover states."
 msgstr ""
 
-#: admin/settings.php:1148
+#: admin/settings.php:1214
 msgid "Configure colors for the title and description text."
 msgstr ""
 
-#: includes/defaults.php:726
+#: includes/defaults.php:738
 msgid "Configure global plugin settings and perform import/export."
 msgstr ""
 
-#: admin/settings.php:1256
+#: admin/settings.php:1322
 msgid "Configure how custom slide links are displayed (uses the button style & colors above)."
 msgstr ""
 
@@ -738,15 +738,15 @@ msgstr ""
 msgid "Configure the slideshow auto-advance behavior."
 msgstr ""
 
-#: admin/settings.php:1187
+#: admin/settings.php:1253
 msgid "Configure unified button and link styling for Call-To-Action buttons and Read More links across all slides."
 msgstr ""
 
-#: admin/settings.php:2543
+#: admin/settings.php:2609
 msgid "Configure width and height (Recommended size: 1280x720 px)."
 msgstr ""
 
-#: admin/settings.php:2540
+#: admin/settings.php:2606
 msgid "Configure width and height (Recommended size: 480x320 px for Layout 2)."
 msgstr ""
 
@@ -778,7 +778,7 @@ msgstr ""
 msgid "Control"
 msgstr ""
 
-#: admin/settings.php:1475
+#: admin/settings.php:1541
 msgid "Control Colors"
 msgstr ""
 
@@ -786,7 +786,15 @@ msgstr ""
 msgid "Control Colors:"
 msgstr ""
 
-#: admin/settings.php:1805
+#: admin/settings.php:1136
+msgid "Control whether the caption box appears on mobile screens or narrow sidebar/footer widgets, and set custom font sizes."
+msgstr ""
+
+#: admin/settings.php:1103
+msgid "Control whether the caption box appears on tablets and set custom tablet font sizes."
+msgstr ""
+
+#: admin/settings.php:1871
 msgid "Controls watermark transparency (10% faint watermark to 100% solid watermark)."
 msgstr ""
 
@@ -818,11 +826,11 @@ msgstr ""
 msgid "Copy the generated shortcode [URISP id=XXX] or use the Gutenberg block / Elementor widget."
 msgstr ""
 
-#: admin/settings.php:3124
+#: admin/settings.php:3190
 msgid "Could not connect to Vimeo."
 msgstr ""
 
-#: admin/settings.php:3119
+#: admin/settings.php:3185
 msgid "Could not retrieve Vimeo thumbnail."
 msgstr ""
 
@@ -831,11 +839,11 @@ msgid "Cover (Fill Container)"
 msgstr ""
 
 #. translators: %s: Video provider name
-#: init.php:1319
+#: init.php:1321
 msgid "Cover thumbnail fetched from %s!"
 msgstr ""
 
-#: admin/settings.php:3151
+#: admin/settings.php:3217
 msgid "Cover thumbnail loaded from"
 msgstr ""
 
@@ -847,7 +855,7 @@ msgstr ""
 msgid "Create New Slider"
 msgstr ""
 
-#: includes/defaults.php:718
+#: includes/defaults.php:730
 msgid "Create, edit, clone, and delete image sliders."
 msgstr ""
 
@@ -855,7 +863,7 @@ msgstr ""
 msgid "CTA Clicks & CTR:"
 msgstr ""
 
-#: admin/settings.php:1343
+#: admin/settings.php:1409
 msgid "Curved"
 msgstr ""
 
@@ -863,7 +871,7 @@ msgstr ""
 msgid "Custom & Dyslexia Fonts"
 msgstr ""
 
-#: admin/settings.php:2191 admin/upgrade-to-pro.php:375
+#: admin/settings.php:2257 admin/upgrade-to-pro.php:375
 msgid "Custom Brand Font Uploader (.woff2, .ttf, .otf)"
 msgstr ""
 
@@ -879,19 +887,19 @@ msgstr ""
 msgid "Custom Font Uploads"
 msgstr ""
 
-#: admin/settings.php:1942 admin/upgrade-to-pro.php:126
+#: admin/settings.php:2008 admin/upgrade-to-pro.php:126
 msgid "Custom Fonts & Dyslexia Library"
 msgstr ""
 
-#: admin/settings.php:2253 admin/upgrade-to-pro.php:437
+#: admin/settings.php:2319 admin/upgrade-to-pro.php:437
 msgid "Customer Support & Lifetime Updates"
 msgstr ""
 
-#: admin/settings.php:1224
+#: admin/settings.php:1290
 msgid "Customize background, text, and hover states for buttons and links."
 msgstr ""
 
-#: admin/settings.php:1476
+#: admin/settings.php:1542
 msgid "Customize the appearance of arrows, bullets, and thumbnail highlights."
 msgstr ""
 
@@ -907,15 +915,15 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: admin/settings.php:1192
+#: admin/settings.php:1258
 msgid "Default Button / Link Style"
 msgstr ""
 
-#: admin/settings.php:2234 admin/upgrade-to-pro.php:418
+#: admin/settings.php:2300 admin/upgrade-to-pro.php:418
 msgid "Default Only"
 msgstr ""
 
-#: admin/settings.php:3320
+#: admin/settings.php:3386
 msgid "Default settings could not be loaded."
 msgstr ""
 
@@ -959,6 +967,10 @@ msgstr ""
 msgid "Delete Slide"
 msgstr ""
 
+#: admin/settings.php:1121 admin/settings.php:1154
+msgid "Desc:"
+msgstr ""
+
 #: admin/settings.php:635
 msgid "Descending"
 msgstr ""
@@ -975,7 +987,7 @@ msgstr ""
 msgid "Description & Best Practices"
 msgstr ""
 
-#: admin/settings.php:1157
+#: admin/settings.php:1223
 msgid "Description Color"
 msgstr ""
 
@@ -999,11 +1011,11 @@ msgstr ""
 msgid "Direct Paste:"
 msgstr ""
 
-#: admin/settings.php:1122
+#: admin/settings.php:1188
 msgid "Direction from which the slide title and description animate in."
 msgstr ""
 
-#: admin/settings.php:1263
+#: admin/settings.php:1329
 msgid "Disable Link"
 msgstr ""
 
@@ -1103,15 +1115,15 @@ msgstr ""
 msgid "Dual-Layer Watermark Protection Engine"
 msgstr ""
 
-#: admin/settings.php:1664
+#: admin/settings.php:1730
 msgid "Dual-Layer Watermark Protection is a Pro Feature"
 msgstr ""
 
-#: admin/settings.php:1900 admin/upgrade-to-pro.php:84
+#: admin/settings.php:1966 admin/upgrade-to-pro.php:84
 msgid "Dual-Layer Watermarking"
 msgstr ""
 
-#: init.php:283 init.php:376 init.php:1354
+#: init.php:283 init.php:376 init.php:1356
 msgid "Duplicate"
 msgstr ""
 
@@ -1147,7 +1159,7 @@ msgstr ""
 msgid "Dynamic perspective carousel with multi-slide visible view"
 msgstr ""
 
-#: admin/settings.php:2151 admin/upgrade-to-pro.php:335
+#: admin/settings.php:2217 admin/upgrade-to-pro.php:335
 msgid "Dynamic Post Slider (Recent Posts, CPTs, Taxonomy)"
 msgstr ""
 
@@ -1159,11 +1171,11 @@ msgstr ""
 msgid "Dyslexia & Accessibility Presets"
 msgstr ""
 
-#: admin/settings.php:2202 admin/upgrade-to-pro.php:386
+#: admin/settings.php:2268 admin/upgrade-to-pro.php:386
 msgid "Dyslexia & Accessibility Presets (OpenDyslexic, Lexend)"
 msgstr ""
 
-#: init.php:174 init.php:1452
+#: init.php:174 init.php:1454
 msgid "Edit Duplicated Slider"
 msgstr ""
 
@@ -1175,7 +1187,7 @@ msgstr ""
 msgid "Edit slide details"
 msgstr ""
 
-#: admin/settings.php:2292
+#: admin/settings.php:2358
 msgid "Edit Slide Details"
 msgstr ""
 
@@ -1195,7 +1207,7 @@ msgstr ""
 msgid "Embed sliders directly in template files (e.g. header.php, front-page.php) using WordPress do_shortcode function:"
 msgstr ""
 
-#: admin/settings.php:1888 admin/upgrade-to-pro.php:72
+#: admin/settings.php:1954 admin/upgrade-to-pro.php:72
 msgid "Embed YouTube videos, YouTube Shorts, Dailymotion, and custom uploaded MP4/WebM videos with 1-click automatic high-res cover thumbnail fetchers."
 msgstr ""
 
@@ -1203,11 +1215,11 @@ msgstr ""
 msgid "Embedding Syntax Reference"
 msgstr ""
 
-#: admin/settings.php:1571
+#: admin/settings.php:1637
 msgid "Enable fullscreen viewing option on the slider."
 msgstr ""
 
-#: admin/settings.php:1324
+#: admin/settings.php:1390
 msgid "Enable left/right arrows for manual sliding."
 msgstr ""
 
@@ -1215,19 +1227,19 @@ msgstr ""
 msgid "Enable or disable caption overlays globally across the slider."
 msgstr ""
 
-#: admin/settings.php:1299
+#: admin/settings.php:1365
 msgid "Enable small bullet indicators for slides."
 msgstr ""
 
-#: admin/settings.php:1288
+#: admin/settings.php:1354
 msgid "Enable thumbnails or detailed navigation at the bottom."
 msgstr ""
 
-#: admin/settings.php:1699
+#: admin/settings.php:1765
 msgid "Enable Watermark"
 msgstr ""
 
-#: admin/settings.php:1700
+#: admin/settings.php:1766
 msgid "Enable watermark protection for all slides in this slider (can be customized per slide in the slide editor)."
 msgstr ""
 
@@ -1243,19 +1255,19 @@ msgstr ""
 msgid "Ensure your slider has at least 1 image uploaded or active dynamic posts found, and that its status is Published (not Draft). Also check that your theme calls wp_footer() in footer.php so jQuery scripts can execute."
 msgstr ""
 
-#: admin/settings.php:1729
+#: admin/settings.php:1795
 msgid "Enter copyright or brand text. TrueType font OpenSans-Bold is applied with a smooth drop-shadow for contrast on any background."
 msgstr ""
 
-#: admin/settings.php:3242
+#: admin/settings.php:3308
 msgid "Enter link URL:"
 msgstr ""
 
-#: admin/settings.php:2382
+#: admin/settings.php:2448
 msgid "Enter slide description..."
 msgstr ""
 
-#: admin/settings.php:3323 includes/global-settings.php:1520
+#: admin/settings.php:3389 includes/global-settings.php:1520
 msgid "Error"
 msgstr ""
 
@@ -1323,11 +1335,11 @@ msgstr ""
 msgid "Fast flick (25px threshold)"
 msgstr ""
 
-#: admin/settings.php:1982 admin/upgrade-to-pro.php:166
+#: admin/settings.php:2048 admin/upgrade-to-pro.php:166
 msgid "Feature Comparison: Free vs. Pro"
 msgstr ""
 
-#: admin/settings.php:2339
+#: admin/settings.php:2405
 msgid "Fetch Thumbnail"
 msgstr ""
 
@@ -1335,19 +1347,19 @@ msgstr ""
 msgid "Fetch top N posts sorted by Publication Date, Title, Menu Order, ID, or Random."
 msgstr ""
 
-#: admin/settings.php:2300 admin/settings.php:2784
+#: admin/settings.php:2366 admin/settings.php:2850
 msgid "Fetched Video Cover"
 msgstr ""
 
-#: admin/settings.php:3004
+#: admin/settings.php:3070
 msgid "Fetching video cover..."
 msgstr ""
 
-#: admin/settings.php:3003
+#: admin/settings.php:3069
 msgid "Fetching..."
 msgstr ""
 
-#: admin/settings.php:1198
+#: admin/settings.php:1264
 msgid "Filled"
 msgstr ""
 
@@ -1407,7 +1419,7 @@ msgstr ""
 msgid "Font saved successfully!"
 msgstr ""
 
-#: admin/settings.php:1739
+#: admin/settings.php:1805
 msgid "Font size in points (8 to 72). Automatically calibrated based on slide resolution."
 msgstr ""
 
@@ -1415,11 +1427,11 @@ msgstr ""
 msgid "Font Style"
 msgstr ""
 
-#: admin/settings.php:2866
+#: admin/settings.php:2932
 msgid "Free supports Vimeo only."
 msgstr ""
 
-#: admin/settings.php:1997 admin/upgrade-to-pro.php:181
+#: admin/settings.php:2063 admin/upgrade-to-pro.php:181
 msgid "Free Version"
 msgstr ""
 
@@ -1427,11 +1439,11 @@ msgstr ""
 msgid "Free version includes standard Pulse Spinner. Alternative animations (Dual Ring, Dots Wave, Bouncing Cubes) are available in Pro."
 msgstr ""
 
-#: admin/settings.php:3100
+#: admin/settings.php:3166
 msgid "Free version supports Vimeo videos only. Upgrade to Pro for Self-Hosted videos."
 msgstr ""
 
-#: admin/settings.php:3093
+#: admin/settings.php:3159
 msgid "Free version supports Vimeo videos only. Upgrade to Pro for YouTube and Self-Hosted videos."
 msgstr ""
 
@@ -1455,7 +1467,7 @@ msgstr ""
 msgid "Full Width"
 msgstr ""
 
-#: admin/settings.php:1928 admin/upgrade-to-pro.php:112
+#: admin/settings.php:1994 admin/upgrade-to-pro.php:112
 msgid "Full-Screen Lightbox Engine"
 msgstr ""
 
@@ -1467,19 +1479,19 @@ msgstr ""
 msgid "Fullscreen Button:"
 msgstr ""
 
-#: admin/settings.php:1566
+#: admin/settings.php:1632
 msgid "Fullscreen Controls"
 msgstr ""
 
-#: admin/settings.php:1570
+#: admin/settings.php:1636
 msgid "Fullscreen Mode"
 msgstr ""
 
-#: admin/settings.php:1687
+#: admin/settings.php:1753
 msgid "GD Engine Ready"
 msgstr ""
 
-#: admin/settings.php:1689
+#: admin/settings.php:1755
 msgid "GD Not Found - CSS Fallback Active"
 msgstr ""
 
@@ -1499,7 +1511,7 @@ msgstr ""
 msgid "Get Ultimate Responsive Image Slider Pro"
 msgstr ""
 
-#: admin/settings.php:2277 admin/upgrade-to-pro.php:461
+#: admin/settings.php:2343 admin/upgrade-to-pro.php:461
 msgid "Get Ultimate Responsive Image Slider Pro Now"
 msgstr ""
 
@@ -1535,7 +1547,7 @@ msgstr ""
 msgid "Global Settings, Performance & Role Permissions"
 msgstr ""
 
-#: admin/settings.php:1460
+#: admin/settings.php:1526
 msgid "Glow / Shadow [PRO]"
 msgstr ""
 
@@ -1543,7 +1555,7 @@ msgstr ""
 msgid "Go to General Settings → Image Scale Mode. If set to \"Cover\", images fill the container without distortion by cropping overflowing edges. Change it to \"Contain\" if you want the entire image visible without any cropping."
 msgstr ""
 
-#: layouts/layout-3.php:186
+#: layouts/layout-3.php:203
 msgid "Go to slide"
 msgstr ""
 
@@ -1559,11 +1571,11 @@ msgstr ""
 msgid "Go to UR Image Slider → All Image Sliders, and click the \"Duplicate\" button in the Actions column next to any slider. An exact replica will be created in Draft status immediately."
 msgstr ""
 
-#: admin/settings.php:3441
+#: admin/settings.php:3507
 msgid "Got It"
 msgstr ""
 
-#: admin/settings.php:1215
+#: admin/settings.php:1281
 msgid "Gradient"
 msgstr ""
 
@@ -1579,11 +1591,11 @@ msgstr ""
 msgid "Gutenberg (Block Editor)"
 msgstr ""
 
-#: admin/settings.php:237 admin/settings.php:2954
+#: admin/settings.php:237 admin/settings.php:3020
 msgid "Has CTA Button"
 msgstr ""
 
-#: admin/settings.php:2377
+#: admin/settings.php:2443
 msgid "Heading (H3)"
 msgstr ""
 
@@ -1607,11 +1619,11 @@ msgstr ""
 msgid "Horizontal"
 msgstr ""
 
-#: admin/settings.php:1241
+#: admin/settings.php:1307
 msgid "Hover Background / Link Color"
 msgstr ""
 
-#: admin/settings.php:1245
+#: admin/settings.php:1311
 msgid "Hover Text Color"
 msgstr ""
 
@@ -1619,7 +1631,7 @@ msgstr ""
 msgid "How to Publish & Embed Your Slider in Any Editor"
 msgstr ""
 
-#: admin/settings.php:2308
+#: admin/settings.php:2374
 msgid "Image"
 msgstr ""
 
@@ -1668,7 +1680,7 @@ msgstr ""
 msgid "In Layout 1, toggles the bottom slide title/description navigation tabs with pointer arrows. Can be disabled for a minimal hero."
 msgstr ""
 
-#: admin/settings.php:2248 admin/upgrade-to-pro.php:432
+#: admin/settings.php:2314 admin/upgrade-to-pro.php:432
 msgid "Included + CSV Export"
 msgstr ""
 
@@ -1684,11 +1696,11 @@ msgstr ""
 msgid "Insert a Code or Shortcode module and paste your [URISP id=XXX] shortcode."
 msgstr ""
 
-#: admin/settings.php:2374
+#: admin/settings.php:2440
 msgid "Insert Link"
 msgstr ""
 
-#: init.php:1621
+#: init.php:1623
 msgid "Insert Selected Shortcode"
 msgstr ""
 
@@ -1696,7 +1708,7 @@ msgstr ""
 msgid "Insert the \"Ultimate Responsive Image Slider\" block, choose your slider from the dropdown, and see a live ServerSideRender preview."
 msgstr ""
 
-#: admin/settings.php:2273 admin/upgrade-to-pro.php:457
+#: admin/settings.php:2339 admin/upgrade-to-pro.php:457
 msgid "Instant license delivery, 100% seamless backward compatibility with your existing Free sliders, and a 14-day money-back guarantee."
 msgstr ""
 
@@ -1716,11 +1728,11 @@ msgstr ""
 msgid "Invalid file format. The uploaded file is not a valid slider backup."
 msgstr ""
 
-#: init.php:1345
+#: init.php:1347
 msgid "Invalid slider ID."
 msgstr ""
 
-#: admin/settings.php:2370
+#: admin/settings.php:2436
 msgid "Italic"
 msgstr ""
 
@@ -1728,7 +1740,7 @@ msgstr ""
 msgid "JSON Migration"
 msgstr ""
 
-#: admin/settings.php:2220 admin/upgrade-to-pro.php:404
+#: admin/settings.php:2286 admin/upgrade-to-pro.php:404
 msgid "Ken Burns Cinematic Pan-and-Zoom Animation"
 msgstr ""
 
@@ -1736,7 +1748,7 @@ msgstr ""
 msgid "Ken Burns Effect"
 msgstr ""
 
-#: admin/settings.php:1956 admin/upgrade-to-pro.php:140
+#: admin/settings.php:2022 admin/upgrade-to-pro.php:140
 msgid "Ken Burns Pan & Zoom"
 msgstr ""
 
@@ -1776,7 +1788,7 @@ msgstr ""
 msgid "Layout 1: Standard"
 msgstr ""
 
-#: admin/settings.php:2016 admin/upgrade-to-pro.php:200
+#: admin/settings.php:2082 admin/upgrade-to-pro.php:200
 msgid "Layout 1: Standard Horizontal Slider with Auto-Scale"
 msgstr ""
 
@@ -1788,7 +1800,7 @@ msgstr ""
 msgid "Layout 2: Grid"
 msgstr ""
 
-#: admin/settings.php:2038 admin/upgrade-to-pro.php:222
+#: admin/settings.php:2104 admin/upgrade-to-pro.php:222
 msgid "Layout 2: Lightbox Gallery & Popup Preview Slider"
 msgstr ""
 
@@ -1796,7 +1808,7 @@ msgstr ""
 msgid "Layout 3"
 msgstr ""
 
-#: admin/settings.php:2027 admin/upgrade-to-pro.php:211
+#: admin/settings.php:2093 admin/upgrade-to-pro.php:211
 msgid "Layout 3: Classic Thumbnail Carousel Slider"
 msgstr ""
 
@@ -1812,7 +1824,7 @@ msgstr ""
 msgid "Layout 4: Filmstrip"
 msgstr ""
 
-#: admin/settings.php:2049 admin/upgrade-to-pro.php:233
+#: admin/settings.php:2115 admin/upgrade-to-pro.php:233
 msgid "Layout 4: Vertical / Side Filmstrip Navigation Slider"
 msgstr ""
 
@@ -1820,7 +1832,7 @@ msgstr ""
 msgid "Layout 5"
 msgstr ""
 
-#: admin/settings.php:1521
+#: admin/settings.php:1587
 msgid "Layout 5 Side Navigation Box Settings"
 msgstr ""
 
@@ -1828,7 +1840,7 @@ msgstr ""
 msgid "Layout 5 Transition Direction"
 msgstr ""
 
-#: admin/settings.php:2060 admin/upgrade-to-pro.php:244
+#: admin/settings.php:2126 admin/upgrade-to-pro.php:244
 msgid "Layout 5: 3D Perspective Carousel & Vertical Mode"
 msgstr ""
 
@@ -1844,11 +1856,11 @@ msgstr ""
 msgid "Lazy Loading:"
 msgstr ""
 
-#: admin/settings.php:1538
+#: admin/settings.php:1604
 msgid "Left"
 msgstr ""
 
-#: admin/settings.php:1428
+#: admin/settings.php:1494
 msgid "Left [PRO]"
 msgstr ""
 
@@ -1864,11 +1876,11 @@ msgstr ""
 msgid "Lightbox Engines:"
 msgstr ""
 
-#: admin/settings.php:1615
+#: admin/settings.php:1681
 msgid "Lightbox Options"
 msgstr ""
 
-#: admin/settings.php:1262
+#: admin/settings.php:1328
 msgid "Link Entire Slide Image"
 msgstr ""
 
@@ -1889,7 +1901,7 @@ msgid "Live Typography Preview"
 msgstr ""
 
 #. translators: %s: Video provider name
-#: init.php:1317
+#: init.php:1319
 msgid "Loaded existing %s cover from Media Library!"
 msgstr ""
 
@@ -1917,11 +1929,11 @@ msgstr ""
 msgid "Logo / PNG Watermarks"
 msgstr ""
 
-#: admin/settings.php:1719 admin/settings.php:1754
+#: admin/settings.php:1785 admin/settings.php:1820
 msgid "Logo Image"
 msgstr ""
 
-#: admin/settings.php:1770
+#: admin/settings.php:1836
 msgid "Logo Scale / Size"
 msgstr ""
 
@@ -1945,15 +1957,15 @@ msgstr ""
 msgid "Manage Fonts"
 msgstr ""
 
-#: includes/defaults.php:725
+#: includes/defaults.php:737
 msgid "Manage Global Settings"
 msgstr ""
 
-#: includes/defaults.php:717 includes/global-settings.php:815
+#: includes/defaults.php:729 includes/global-settings.php:815
 msgid "Manage Sliders"
 msgstr ""
 
-#: admin/settings.php:2129 admin/upgrade-to-pro.php:313
+#: admin/settings.php:2195 admin/upgrade-to-pro.php:313
 msgid "Manual Image & Video Slides Upload"
 msgstr ""
 
@@ -1973,7 +1985,7 @@ msgstr ""
 msgid "Maximum Slides Count"
 msgstr ""
 
-#: admin/settings.php:2566
+#: admin/settings.php:2632
 msgid "Maybe Later"
 msgstr ""
 
@@ -1993,15 +2005,15 @@ msgstr ""
 msgid "Method"
 msgstr ""
 
-#: admin/settings.php:1109
+#: admin/settings.php:1175
 msgid "Middle Left"
 msgstr ""
 
-#: admin/settings.php:1111
+#: admin/settings.php:1177
 msgid "Middle Right"
 msgstr ""
 
-#: admin/settings.php:1386
+#: admin/settings.php:1452
 msgid "Minimal"
 msgstr ""
 
@@ -2009,15 +2021,19 @@ msgstr ""
 msgid "Minimalist"
 msgstr ""
 
-#: init.php:1434
+#: init.php:1436
 msgid "Missing slider ID."
+msgstr ""
+
+#: admin/settings.php:1135
+msgid "Mobile & Sidebar Caption Box (≤ 500px)"
 msgstr ""
 
 #: includes/docs.php:216
 msgid "Modal Insert:"
 msgstr ""
 
-#: admin/settings.php:1972 admin/upgrade-to-pro.php:156
+#: admin/settings.php:2038 admin/upgrade-to-pro.php:156
 msgid "Monitor slider engagement with an integrated analytics dashboard. Track overall views, individual slide clicks, click-through rates, and export CSV reports."
 msgstr ""
 
@@ -2025,7 +2041,7 @@ msgstr ""
 msgid "Most Commented"
 msgstr ""
 
-#: admin/settings.php:1596
+#: admin/settings.php:1662
 msgid "Mouse Wheel Navigation"
 msgstr ""
 
@@ -2041,7 +2057,7 @@ msgstr ""
 msgid "Navigation & Arrows"
 msgstr ""
 
-#: admin/settings.php:1353
+#: admin/settings.php:1419
 msgid "Navigation Arrow Style"
 msgstr ""
 
@@ -2049,15 +2065,15 @@ msgstr ""
 msgid "Navigation Bullets"
 msgstr ""
 
-#: admin/settings.php:1471
+#: admin/settings.php:1537
 msgid "Navigation Colors"
 msgstr ""
 
-#: admin/settings.php:1283
+#: admin/settings.php:1349
 msgid "Navigation Configurations"
 msgstr ""
 
-#: admin/settings.php:1547
+#: admin/settings.php:1613
 msgid "Navigation Content (Layout 5)"
 msgstr ""
 
@@ -2065,11 +2081,11 @@ msgstr ""
 msgid "Navigation Controls & Accessibility"
 msgstr ""
 
-#: admin/settings.php:1334
+#: admin/settings.php:1400
 msgid "Navigation Icon Shape"
 msgstr ""
 
-#: admin/settings.php:1531
+#: admin/settings.php:1597
 msgid "Navigation Position (Layout 5)"
 msgstr ""
 
@@ -2081,11 +2097,11 @@ msgstr ""
 msgid "New Image Slider"
 msgstr ""
 
-#: admin/settings.php:2399
+#: admin/settings.php:2465
 msgid "Next"
 msgstr ""
 
-#: layouts/layout-3.php:175
+#: layouts/layout-3.php:192
 msgid "Next Slide"
 msgstr ""
 
@@ -2105,7 +2121,7 @@ msgstr ""
 msgid "No Image Slider found in Trash"
 msgstr ""
 
-#: init.php:1623
+#: init.php:1625
 msgid "No Slider Found"
 msgstr ""
 
@@ -2117,11 +2133,11 @@ msgstr ""
 msgid "No sliders found in the database to export."
 msgstr ""
 
-#: layouts/layout-3.php:800
+#: layouts/layout-3.php:869
 msgid "No Slides Found In Slider."
 msgstr ""
 
-#: admin/settings.php:1458
+#: admin/settings.php:1524
 msgid "None"
 msgstr ""
 
@@ -2133,11 +2149,11 @@ msgstr ""
 msgid "Notice: Settings Reset to Default Values"
 msgstr ""
 
-#: admin/settings.php:2376
+#: admin/settings.php:2442
 msgid "Numbered List"
 msgstr ""
 
-#: admin/settings.php:1554
+#: admin/settings.php:1620
 msgid "Numbering (1, 2, 3...)"
 msgstr ""
 
@@ -2145,11 +2161,11 @@ msgstr ""
 msgid "Only Vimeo video URLs are supported in the Free version. YouTube, Dailymotion and self-hosted videos require Ultimate Responsive Image Slider Pro."
 msgstr ""
 
-#: admin/settings.php:1266
+#: admin/settings.php:1332
 msgid "Open In New Window"
 msgstr ""
 
-#: admin/settings.php:1267
+#: admin/settings.php:1333
 msgid "Open In Same Window"
 msgstr ""
 
@@ -2165,7 +2181,7 @@ msgstr ""
 msgid "Orientation for thumbnail carousel transition in Layout 5."
 msgstr ""
 
-#: admin/settings.php:1205
+#: admin/settings.php:1271
 msgid "Outlined"
 msgstr ""
 
@@ -2193,7 +2209,7 @@ msgstr ""
 msgid "Per-Slide Settings:"
 msgstr ""
 
-#: admin/settings.php:1771
+#: admin/settings.php:1837
 msgid "Percentage scale relative to the slide width (5% to 100%)."
 msgstr ""
 
@@ -2233,15 +2249,15 @@ msgstr ""
 msgid "PHP Templates (Theme Devs)"
 msgstr ""
 
-#: admin/settings.php:1210
+#: admin/settings.php:1276
 msgid "Pill"
 msgstr ""
 
-#: admin/settings.php:1532
+#: admin/settings.php:1598
 msgid "Placement of the thumbnail / navigation box in Layout 5."
 msgstr ""
 
-#: admin/settings.php:1422
+#: admin/settings.php:1488
 msgid "Placement of the thumbnail carousel in Layout 3. Free version uses Bottom by default."
 msgstr ""
 
@@ -2253,11 +2269,11 @@ msgstr ""
 msgid "Please choose a JSON file to import."
 msgstr ""
 
-#: admin/settings.php:3131
+#: admin/settings.php:3197
 msgid "Please enter a valid YouTube or Vimeo URL."
 msgstr ""
 
-#: admin/settings.php:2996 init.php:1159
+#: admin/settings.php:3062 init.php:1161
 msgid "Please enter a video URL first."
 msgstr ""
 
@@ -2289,15 +2305,15 @@ msgstr ""
 msgid "Please specify a Font Family Name."
 msgstr ""
 
-#: admin/settings.php:1994 admin/upgrade-to-pro.php:178
+#: admin/settings.php:2060 admin/upgrade-to-pro.php:178
 msgid "Plugin Feature / Capability"
 msgstr ""
 
-#: admin/settings.php:1459
+#: admin/settings.php:1525
 msgid "Pointer Arrow [PRO]"
 msgstr ""
 
-#: admin/settings.php:1102
+#: admin/settings.php:1168
 msgid "Position the caption card inside the slide viewport."
 msgstr ""
 
@@ -2317,7 +2333,7 @@ msgstr ""
 msgid "Premium split-layout displaying the main slide beside a vertical or horizontal scrolling thumbnail carousel. Excellent for product showcases, case studies, and editorial articles."
 msgstr ""
 
-#: admin/settings.php:1829 admin/upgrade-to-pro.php:13
+#: admin/settings.php:1895 admin/upgrade-to-pro.php:13
 msgid "Premium Superpowers & Infinite Layouts"
 msgstr ""
 
@@ -2329,35 +2345,35 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: admin/settings.php:2398
+#: admin/settings.php:2464
 msgid "Previous"
 msgstr ""
 
-#: layouts/layout-3.php:170
+#: layouts/layout-3.php:187
 msgid "Previous Slide"
 msgstr ""
 
-#: admin/settings.php:2259 admin/upgrade-to-pro.php:443
+#: admin/settings.php:2325 admin/upgrade-to-pro.php:443
 msgid "Priority 24/7 Dedicated Support"
 msgstr ""
 
-#: admin/settings.php:2563
+#: admin/settings.php:2629
 msgid "Pro Feature"
 msgstr ""
 
-#: admin/settings.php:2899
+#: admin/settings.php:2965
 msgid "Pro Feature Notice"
 msgstr ""
 
-#: admin/settings.php:1585
+#: admin/settings.php:1651
 msgid "Pro Interactive Features"
 msgstr ""
 
-#: admin/settings.php:2002 admin/upgrade-to-pro.php:186
+#: admin/settings.php:2068 admin/upgrade-to-pro.php:186
 msgid "Pro Version"
 msgstr ""
 
-#: admin/settings.php:1667
+#: admin/settings.php:1733
 msgid "Protect your images with server-side text and PNG logo watermarks across 7 positions. The preview below demonstrates how watermarks appear in the Pro version."
 msgstr ""
 
@@ -2381,7 +2397,7 @@ msgstr ""
 msgid "Purge Cache"
 msgstr ""
 
-#: admin/settings.php:1692
+#: admin/settings.php:1758
 msgid "Purge Cache (Pro)"
 msgstr ""
 
@@ -2429,15 +2445,15 @@ msgstr ""
 msgid "Rate 5-Stars (Free)"
 msgstr ""
 
-#: shortcode.php:72
+#: shortcode.php:78
 msgid "Read More"
 msgstr ""
 
-#: admin/settings.php:1271
+#: admin/settings.php:1337
 msgid "Read More Button Text:"
 msgstr ""
 
-#: admin/settings.php:1255
+#: admin/settings.php:1321
 msgid "Read More Link / Button"
 msgstr ""
 
@@ -2445,15 +2461,15 @@ msgstr ""
 msgid "Ready to unlock unlimited sliders, layouts 2-5, Ken Burns effects, watermarking, custom fonts, and all Pro features?"
 msgstr ""
 
-#: admin/settings.php:2270 admin/upgrade-to-pro.php:454
+#: admin/settings.php:2336 admin/upgrade-to-pro.php:454
 msgid "Ready to Upgrade and Transform Your Sliders?"
 msgstr ""
 
-#: admin/settings.php:1970 admin/upgrade-to-pro.php:154
+#: admin/settings.php:2036 admin/upgrade-to-pro.php:154
 msgid "Real-Time Analytics & CTR Tracking"
 msgstr ""
 
-#: admin/settings.php:2242 admin/upgrade-to-pro.php:426
+#: admin/settings.php:2308 admin/upgrade-to-pro.php:426
 msgid "Real-Time Analytics Dashboard & CTR Tracking"
 msgstr ""
 
@@ -2477,7 +2493,7 @@ msgstr ""
 msgid "Remove Font"
 msgstr ""
 
-#: admin/settings.php:2379
+#: admin/settings.php:2445
 msgid "Remove Formatting"
 msgstr ""
 
@@ -2485,15 +2501,15 @@ msgstr ""
 msgid "Reset all configuration settings back to default values"
 msgstr ""
 
-#: admin/settings.php:1642
+#: admin/settings.php:1708
 msgid "Reset All Settings to Defaults"
 msgstr ""
 
-#: admin/settings.php:1648
+#: admin/settings.php:1714
 msgid "Reset all settings to defaults"
 msgstr ""
 
-#: admin/settings.php:1650 admin/settings.php:3450
+#: admin/settings.php:1716 admin/settings.php:3516
 msgid "Reset Settings"
 msgstr ""
 
@@ -2505,7 +2521,7 @@ msgstr ""
 msgid "Reset Settings:"
 msgstr ""
 
-#: admin/settings.php:3452
+#: admin/settings.php:3518
 msgid "Reset to Defaults"
 msgstr ""
 
@@ -2517,15 +2533,15 @@ msgstr ""
 msgid "Responsive Grid Lightbox Gallery"
 msgstr ""
 
-#: admin/settings.php:1645
+#: admin/settings.php:1711
 msgid "Restore all layout, typography, navigation, colors, and watermark options to their original default values. Uploaded slides and images will not be affected."
 msgstr ""
 
-#: admin/settings.php:2343
+#: admin/settings.php:2409
 msgid "Revert"
 msgstr ""
 
-#: admin/settings.php:3083
+#: admin/settings.php:3149
 msgid "Reverted to original uploaded image."
 msgstr ""
 
@@ -2533,11 +2549,11 @@ msgstr ""
 msgid "Rich gradient accents"
 msgstr ""
 
-#: admin/settings.php:1537
+#: admin/settings.php:1603
 msgid "Right"
 msgstr ""
 
-#: admin/settings.php:1429
+#: admin/settings.php:1495
 msgid "Right [PRO]"
 msgstr ""
 
@@ -2545,7 +2561,7 @@ msgstr ""
 msgid "Role-Based Access Control (RBAC)"
 msgstr ""
 
-#: admin/settings.php:1902 admin/upgrade-to-pro.php:86
+#: admin/settings.php:1968 admin/upgrade-to-pro.php:86
 msgid "Safeguard your original photographs against theft. Stamp custom text and transparent PNG logos across 7 anchor positions with adjustable opacity."
 msgstr ""
 
@@ -2553,7 +2569,7 @@ msgstr ""
 msgid "Safely restores all slider options to official plugin defaults with a single click without deleting your uploaded images."
 msgstr ""
 
-#: admin/settings.php:2401
+#: admin/settings.php:2467
 msgid "Save & Close"
 msgstr ""
 
@@ -2601,11 +2617,11 @@ msgstr ""
 msgid "Select / Deselect All Sliders"
 msgstr ""
 
-#: admin/settings.php:1755
+#: admin/settings.php:1821
 msgid "Select a transparent PNG or JPG logo to stamp onto slides. Alpha transparency is preserved flawlessly."
 msgstr ""
 
-#: admin/settings.php:1453
+#: admin/settings.php:1519
 msgid "Select active indicator style for selected thumbnail."
 msgstr ""
 
@@ -2617,7 +2633,7 @@ msgstr ""
 msgid "Select any slider from the dropdown. Live ServerSideRender instantly displays the real slides and navigation inside the editor!"
 msgstr ""
 
-#: admin/settings.php:1335
+#: admin/settings.php:1401
 msgid "Select corner radius / shape for arrows and fullscreen button."
 msgstr ""
 
@@ -2649,11 +2665,11 @@ msgstr ""
 msgid "Select typography for slide titles and descriptions, choose accessibility presets, or upload a custom font."
 msgstr ""
 
-#: init.php:1614
+#: init.php:1616
 msgid "Select Ultimate Responsive Image Slider Shortcode To Insert Into Content"
 msgstr ""
 
-#: init.php:1570
+#: init.php:1572
 msgid "Select Ultimate Responsive Image Slider Shortcode to insert into post"
 msgstr ""
 
@@ -2665,31 +2681,31 @@ msgstr ""
 msgid "selected"
 msgstr ""
 
-#: admin/settings.php:1500
+#: admin/settings.php:1566
 msgid "Selected Thumbnail Border / Active Color"
 msgstr ""
 
-#: admin/settings.php:2864
+#: admin/settings.php:2930
 msgid "Self-Hosted is a Pro Feature:"
 msgstr ""
 
-#: admin/settings.php:2324
+#: admin/settings.php:2390
 msgid "Self-Hosted MP4 / WebM (Pro Only)"
 msgstr ""
 
-#: admin/settings.php:2100 admin/upgrade-to-pro.php:284
+#: admin/settings.php:2166 admin/upgrade-to-pro.php:284
 msgid "Self-Hosted MP4 / WebM / OGG Video Slider"
 msgstr ""
 
-#: init.php:1176
+#: init.php:1178
 msgid "Self-Hosted MP4 / WebM video integration is available in Ultimate Responsive Image Slider Pro. Free version supports Vimeo only."
 msgstr ""
 
-#: admin/settings.php:3100
+#: admin/settings.php:3166
 msgid "Self-Hosted Video is a Pro Feature:"
 msgstr ""
 
-#: admin/settings.php:2356
+#: admin/settings.php:2422
 msgid "Self-hosted video plays directly inside a native responsive HTML5 player with controls. Your uploaded slide image serves as the video cover."
 msgstr ""
 
@@ -2705,7 +2721,7 @@ msgstr ""
 msgid "Server-Side Caching"
 msgstr ""
 
-#: admin/settings.php:2180 admin/upgrade-to-pro.php:364
+#: admin/settings.php:2246 admin/upgrade-to-pro.php:364
 msgid "Server-Side Dynamic Text & Logo Watermarking"
 msgstr ""
 
@@ -2717,11 +2733,11 @@ msgstr ""
 msgid "Set the gap between slides in pixels."
 msgstr ""
 
-#: admin/settings.php:1171
+#: admin/settings.php:1237
 msgid "Set the transparency level of the text backgrounds."
 msgstr ""
 
-#: admin/settings.php:1437
+#: admin/settings.php:1503
 msgid "Set width and height for individual thumbnail images."
 msgstr ""
 
@@ -2729,11 +2745,11 @@ msgstr ""
 msgid "Setting Name"
 msgstr ""
 
-#: admin/settings.php:3438
+#: admin/settings.php:3504
 msgid "Settings Reset"
 msgstr ""
 
-#: admin/settings.php:1346
+#: admin/settings.php:1412
 msgid "Sharp"
 msgstr ""
 
@@ -2773,6 +2789,10 @@ msgstr ""
 msgid "Shortcodes & Dev API"
 msgstr ""
 
+#: admin/settings.php:1110 admin/settings.php:1143
+msgid "Show"
+msgstr ""
+
 #: admin/settings.php:458
 msgid "Show Add to Cart / View Button"
 msgstr ""
@@ -2781,15 +2801,15 @@ msgstr ""
 msgid "Show an animated spinner while the slider initializes on the frontend."
 msgstr ""
 
-#: admin/settings.php:1261
+#: admin/settings.php:1327
 msgid "Show Link / Button On Slide Text"
 msgstr ""
 
-#: admin/settings.php:1323
+#: admin/settings.php:1389
 msgid "Show Navigation Arrows"
 msgstr ""
 
-#: admin/settings.php:1298
+#: admin/settings.php:1364
 msgid "Show Navigation Bullets"
 msgstr ""
 
@@ -2809,7 +2829,7 @@ msgstr ""
 msgid "Show Slide Title inside Slider"
 msgstr ""
 
-#: admin/settings.php:1287
+#: admin/settings.php:1353
 msgid "Show Slider Navigation"
 msgstr ""
 
@@ -2821,7 +2841,7 @@ msgstr ""
 msgid "Site-wide custom CSS rules injected across all slider instances."
 msgstr ""
 
-#: admin/settings.php:1310
+#: admin/settings.php:1376
 msgid "Size:"
 msgstr ""
 
@@ -2837,7 +2857,7 @@ msgstr ""
 msgid "Skin Presets"
 msgstr ""
 
-#: admin/settings.php:2389
+#: admin/settings.php:2455
 msgid "Slide Alt Text"
 msgstr ""
 
@@ -2857,7 +2877,7 @@ msgstr ""
 msgid "Slide Count & Ordering:"
 msgstr ""
 
-#: admin/settings.php:2367
+#: admin/settings.php:2433
 msgid "Slide Description"
 msgstr ""
 
@@ -2865,19 +2885,19 @@ msgstr ""
 msgid "Slide Distance"
 msgstr ""
 
-#: admin/settings.php:1128
+#: admin/settings.php:1194
 msgid "Slide From Down"
 msgstr ""
 
-#: admin/settings.php:1131
+#: admin/settings.php:1197
 msgid "Slide From Left [PRO]"
 msgstr ""
 
-#: admin/settings.php:1132
+#: admin/settings.php:1198
 msgid "Slide From Right [PRO]"
 msgstr ""
 
-#: admin/settings.php:1127
+#: admin/settings.php:1193
 msgid "Slide From Up"
 msgstr ""
 
@@ -2893,11 +2913,11 @@ msgstr ""
 msgid "Slide Link Clicks"
 msgstr ""
 
-#: admin/settings.php:2385
+#: admin/settings.php:2451
 msgid "Slide Link URL"
 msgstr ""
 
-#: admin/settings.php:2305
+#: admin/settings.php:2371
 msgid "Slide Media Type"
 msgstr ""
 
@@ -2921,7 +2941,7 @@ msgstr ""
 msgid "Slide Reordering:"
 msgstr ""
 
-#: admin/settings.php:2362
+#: admin/settings.php:2428
 msgid "Slide Title"
 msgstr ""
 
@@ -2929,7 +2949,7 @@ msgstr ""
 msgid "Slide Transitions:"
 msgstr ""
 
-#: admin/settings.php:1147
+#: admin/settings.php:1213
 msgid "Slide Typography Colors"
 msgstr ""
 
@@ -2950,11 +2970,11 @@ msgid "Slider Dimensions & Responsive Engine"
 msgstr ""
 
 #. translators: %d: Cloned slider post ID
-#: init.php:1430
+#: init.php:1432
 msgid "Slider duplicated in draft successfully! Cloned ID: %d"
 msgstr ""
 
-#: init.php:1450
+#: init.php:1452
 msgid "Slider duplicated successfully in draft!"
 msgstr ""
 
@@ -2966,7 +2986,7 @@ msgstr ""
 msgid "Slider Layout"
 msgstr ""
 
-#: admin/settings.php:2011 admin/upgrade-to-pro.php:195
+#: admin/settings.php:2077 admin/upgrade-to-pro.php:195
 msgid "Slider Layouts & Responsive Architectures"
 msgstr ""
 
@@ -3014,15 +3034,15 @@ msgstr ""
 msgid "Sort order direction."
 msgstr ""
 
-#: init.php:1350
+#: init.php:1352
 msgid "Source slider could not be found."
 msgstr ""
 
-#: admin/settings.php:1307
+#: admin/settings.php:1373
 msgid "Square Bullets"
 msgstr ""
 
-#: admin/settings.php:1126
+#: admin/settings.php:1192
 msgid "Standard (Free)"
 msgstr ""
 
@@ -3038,7 +3058,7 @@ msgstr ""
 msgid "Standard Shortcode"
 msgstr ""
 
-#: admin/settings.php:2372
+#: admin/settings.php:2438
 msgid "Strikethrough"
 msgstr ""
 
@@ -3050,7 +3070,7 @@ msgstr ""
 msgid "Success:"
 msgstr ""
 
-#: admin/settings.php:1833 admin/upgrade-to-pro.php:17
+#: admin/settings.php:1899 admin/upgrade-to-pro.php:17
 msgid "Supercharge Your Sliders with Ultimate Responsive Image Slider Pro"
 msgstr ""
 
@@ -3070,6 +3090,10 @@ msgstr ""
 msgid "Table of Contents"
 msgstr ""
 
+#: admin/settings.php:1102
+msgid "Tablet Caption Box (≤ 1000px)"
+msgstr ""
+
 #: includes/dynamic-source.php:44
 msgid "Tags (Pro)"
 msgstr ""
@@ -3082,15 +3106,15 @@ msgstr ""
 msgid "Taxonomy Terms / Slugs"
 msgstr ""
 
-#: admin/settings.php:1738
+#: admin/settings.php:1804
 msgid "Text Font Size"
 msgstr ""
 
-#: admin/settings.php:1201
+#: admin/settings.php:1267
 msgid "Text Only"
 msgstr ""
 
-#: admin/settings.php:1716
+#: admin/settings.php:1782
 msgid "Text Watermark"
 msgstr ""
 
@@ -3118,47 +3142,47 @@ msgstr ""
 msgid "The following advanced animations, analytics tracking, user permissions, and custom styling features are available exclusively in the Pro version."
 msgstr ""
 
-#: admin/settings.php:1374
+#: admin/settings.php:1440
 msgid "Thin"
 msgstr ""
 
-#: admin/settings.php:2557
+#: admin/settings.php:2623
 msgid "This layout is available exclusively in Ultimate Responsive Image Slider Pro. Would you like to view Pro features?"
 msgstr ""
 
-#: admin/settings.php:1452
+#: admin/settings.php:1518
 msgid "Thumbnail Active Style"
 msgstr ""
 
-#: admin/settings.php:1496
+#: admin/settings.php:1562
 msgid "Thumbnail BG Color"
 msgstr ""
 
-#: admin/settings.php:1508
+#: admin/settings.php:1574
 msgid "Thumbnail Description Color"
 msgstr ""
 
-#: admin/settings.php:1436
+#: admin/settings.php:1502
 msgid "Thumbnail Dimensions"
 msgstr ""
 
-#: layouts/layout-3.php:193
+#: layouts/layout-3.php:210
 msgid "Thumbnail for slide"
 msgstr ""
 
-#: admin/settings.php:1417
+#: admin/settings.php:1483
 msgid "Thumbnail Navigation Settings (Layout 3 & Layout 5)"
 msgstr ""
 
-#: admin/settings.php:1421
+#: admin/settings.php:1487
 msgid "Thumbnail Position"
 msgstr ""
 
-#: admin/settings.php:1504
+#: admin/settings.php:1570
 msgid "Thumbnail Title Color"
 msgstr ""
 
-#: admin/settings.php:1555
+#: admin/settings.php:1621
 msgid "Thumbnails"
 msgstr ""
 
@@ -3166,11 +3190,11 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: admin/settings.php:1552
+#: admin/settings.php:1618
 msgid "Title & Description"
 msgstr ""
 
-#: admin/settings.php:1161
+#: admin/settings.php:1227
 msgid "Title & Description BG Color"
 msgstr ""
 
@@ -3178,7 +3202,7 @@ msgstr ""
 msgid "Title & Description Toggles:"
 msgstr ""
 
-#: admin/settings.php:1121
+#: admin/settings.php:1187
 msgid "Title & Description Transition Effect"
 msgstr ""
 
@@ -3186,11 +3210,11 @@ msgstr ""
 msgid "Title & Description Visibility"
 msgstr ""
 
-#: admin/settings.php:1153
+#: admin/settings.php:1219
 msgid "Title Color"
 msgstr ""
 
-#: admin/settings.php:1553
+#: admin/settings.php:1619
 msgid "Title Only"
 msgstr ""
 
@@ -3202,11 +3226,15 @@ msgstr ""
 msgid "Title text color, Description text color, Title background, Description background, and Background Opacity (from 0.0 transparent to 1.0 solid)."
 msgstr ""
 
+#: admin/settings.php:1113 admin/settings.php:1146
+msgid "Title:"
+msgstr ""
+
 #: includes/docs.php:110
 msgid "Titles, Captions & CTAs"
 msgstr ""
 
-#: layouts/layout-3.php:180
+#: layouts/layout-3.php:197
 msgid "Toggle Fullscreen"
 msgstr ""
 
@@ -3218,23 +3246,23 @@ msgstr ""
 msgid "Toolbar Media Button:"
 msgstr ""
 
-#: admin/settings.php:1539
+#: admin/settings.php:1605
 msgid "Top"
 msgstr ""
 
-#: admin/settings.php:1427
+#: admin/settings.php:1493
 msgid "Top [PRO]"
 msgstr ""
 
-#: admin/settings.php:1107 admin/settings.php:1796
+#: admin/settings.php:1173 admin/settings.php:1862
 msgid "Top Center"
 msgstr ""
 
-#: admin/settings.php:1106 admin/settings.php:1797
+#: admin/settings.php:1172 admin/settings.php:1863
 msgid "Top Left"
 msgstr ""
 
-#: admin/settings.php:1108 admin/settings.php:1795
+#: admin/settings.php:1174 admin/settings.php:1861
 msgid "Top Right"
 msgstr ""
 
@@ -3299,7 +3327,7 @@ msgstr ""
 msgid "Ultimate Responsive Image Slider Pro Features"
 msgstr ""
 
-#: init.php:1576
+#: init.php:1578
 msgid "Ultimate Responsive Image Slider Shortcode"
 msgstr ""
 
@@ -3311,7 +3339,7 @@ msgstr ""
 msgid "Unauthorized user"
 msgstr ""
 
-#: init.php:1152 init.php:1340
+#: init.php:1154 init.php:1342
 msgid "Unauthorized user."
 msgstr ""
 
@@ -3319,11 +3347,11 @@ msgstr ""
 msgid "Under the Advanced Settings tab, configure fullscreen presentation options:"
 msgstr ""
 
-#: admin/settings.php:2371
+#: admin/settings.php:2437
 msgid "Underline"
 msgstr ""
 
-#: admin/settings.php:2132 admin/settings.php:2135 admin/upgrade-to-pro.php:316 admin/upgrade-to-pro.php:319
+#: admin/settings.php:2198 admin/settings.php:2201 admin/upgrade-to-pro.php:316 admin/upgrade-to-pro.php:319
 msgid "Unlimited"
 msgstr ""
 
@@ -3331,7 +3359,7 @@ msgstr ""
 msgid "Unlock 7-day, 30-day, and all-time interactive charts with date-filtering in Pro."
 msgstr ""
 
-#: admin/settings.php:1837 admin/upgrade-to-pro.php:21
+#: admin/settings.php:1903 admin/upgrade-to-pro.php:21
 msgid "Unlock all 5 responsive architectures, YouTube & self-hosted MP4 video sliders, automated WooCommerce product feeds, server-side watermarking, custom font uploaders, and real-time impression analytics."
 msgstr ""
 
@@ -3339,7 +3367,7 @@ msgstr ""
 msgid "Unlock Analytics Dashboard"
 msgstr ""
 
-#: admin/settings.php:535 admin/settings.php:732 admin/settings.php:973 admin/settings.php:1525 admin/settings.php:1589 admin/settings.php:1606 admin/settings.php:1629
+#: admin/settings.php:535 admin/settings.php:732 admin/settings.php:973 admin/settings.php:1591 admin/settings.php:1655 admin/settings.php:1672 admin/settings.php:1695
 msgid "Unlock in Pro"
 msgstr ""
 
@@ -3347,7 +3375,7 @@ msgstr ""
 msgid "Unlock in Pro &rarr;"
 msgstr ""
 
-#: admin/settings.php:95 admin/settings.php:306 admin/settings.php:1672 includes/global-settings.php:718 includes/global-settings.php:919
+#: admin/settings.php:95 admin/settings.php:306 admin/settings.php:1738 includes/global-settings.php:718 includes/global-settings.php:919
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -3355,7 +3383,7 @@ msgstr ""
 msgid "Upgrade to Pro Analytics"
 msgstr ""
 
-#: admin/settings.php:1842 admin/upgrade-to-pro.php:26
+#: admin/settings.php:1908 admin/upgrade-to-pro.php:26
 msgid "Upgrade to Pro Now"
 msgstr ""
 
@@ -3371,7 +3399,7 @@ msgstr ""
 msgid "Upload Images / Manual"
 msgstr ""
 
-#: admin/settings.php:1760
+#: admin/settings.php:1826
 msgid "Upload Logo"
 msgstr ""
 
@@ -3391,7 +3419,7 @@ msgstr ""
 msgid "Upload transparent PNG or SVG brand logos with auto-scaling to keep watermarks proportional across images."
 msgstr ""
 
-#: admin/settings.php:1944 admin/upgrade-to-pro.php:128
+#: admin/settings.php:2010 admin/upgrade-to-pro.php:128
 msgid "Upload your own .woff2 and .ttf brand typography files, or enable 1-click accessibility reading fonts like OpenDyslexic and Lexend for inclusive websites."
 msgstr ""
 
@@ -3403,7 +3431,7 @@ msgstr ""
 msgid "UR Image Slider integrates seamlessly with modern WordPress block workflows, popular drag-and-drop page builders, and classic editors alike:"
 msgstr ""
 
-#: admin/settings.php:2544
+#: admin/settings.php:2610
 msgid "Use 1280x720"
 msgstr ""
 
@@ -3411,7 +3439,7 @@ msgstr ""
 msgid "Use 1280×720"
 msgstr ""
 
-#: admin/settings.php:2541
+#: admin/settings.php:2607
 msgid "Use 480x320"
 msgstr ""
 
@@ -3455,11 +3483,11 @@ msgstr ""
 msgid "Vibrant"
 msgstr ""
 
-#: admin/settings.php:2311
+#: admin/settings.php:2377
 msgid "Video"
 msgstr ""
 
-#: admin/settings.php:234 admin/settings.php:2945
+#: admin/settings.php:234 admin/settings.php:3011
 msgid "Video Slide"
 msgstr ""
 
@@ -3467,15 +3495,15 @@ msgstr ""
 msgid "Video Slide Integration"
 msgstr ""
 
-#: admin/settings.php:2073 admin/upgrade-to-pro.php:257
+#: admin/settings.php:2139 admin/upgrade-to-pro.php:257
 msgid "Video Sliders & Media Integration"
 msgstr ""
 
-#: admin/settings.php:2319
+#: admin/settings.php:2385
 msgid "Video Type"
 msgstr ""
 
-#: admin/settings.php:2330
+#: admin/settings.php:2396
 msgid "Video URL"
 msgstr ""
 
@@ -3483,11 +3511,11 @@ msgstr ""
 msgid "Videos feature a play icon badge and overlay. Clicking play automatically pauses the slider autoplay and starts the video directly within the slide frame with responsive aspect ratio."
 msgstr ""
 
-#: includes/defaults.php:721 includes/global-settings.php:816
+#: includes/defaults.php:733 includes/global-settings.php:816
 msgid "View Analytics"
 msgstr ""
 
-#: admin/settings.php:1846 admin/upgrade-to-pro.php:30
+#: admin/settings.php:1912 admin/upgrade-to-pro.php:30
 msgid "View Full Comparison Table"
 msgstr ""
 
@@ -3495,7 +3523,7 @@ msgstr ""
 msgid "View Image Slider"
 msgstr ""
 
-#: admin/settings.php:2565
+#: admin/settings.php:2631
 msgid "View Pro Features"
 msgstr ""
 
@@ -3503,27 +3531,31 @@ msgstr ""
 msgid "View Publishing Guide in Docs &rarr;"
 msgstr ""
 
-#: includes/defaults.php:722
+#: includes/defaults.php:734
 msgid "View visitor impressions, CTR, and export CSV reports."
 msgstr ""
 
-#: init.php:1215
+#: admin/settings.php:2388
+msgid "Vimeo (Active in Free)"
+msgstr ""
+
+#: init.php:1217
 msgid "Vimeo is active in the Free version. YouTube, Dailymotion, and Self-Hosted MP4 video sliders are available in Ultimate Responsive Image Slider Pro."
 msgstr ""
 
-#: admin/settings.php:2114 admin/upgrade-to-pro.php:298
+#: admin/settings.php:2180 admin/upgrade-to-pro.php:298
 msgid "Vimeo Only"
 msgstr ""
 
-#: admin/settings.php:2078 admin/upgrade-to-pro.php:262
+#: admin/settings.php:2144 admin/upgrade-to-pro.php:262
 msgid "Vimeo Video Support (Direct & Channels)"
 msgstr ""
 
-#: admin/settings.php:2215 admin/upgrade-to-pro.php:399
+#: admin/settings.php:2281 admin/upgrade-to-pro.php:399
 msgid "Visual FX, Analytics & Priority Support"
 msgstr ""
 
-#: admin/settings.php:2231 admin/upgrade-to-pro.php:415
+#: admin/settings.php:2297 admin/upgrade-to-pro.php:415
 msgid "Visual Skin Presets (Glassmorphism, Neumorphic, Vibrant)"
 msgstr ""
 
@@ -3531,11 +3563,11 @@ msgstr ""
 msgid "Watermark"
 msgstr ""
 
-#: admin/settings.php:1804
+#: admin/settings.php:1870
 msgid "Watermark Opacity"
 msgstr ""
 
-#: admin/settings.php:1785
+#: admin/settings.php:1851
 msgid "Watermark Position"
 msgstr ""
 
@@ -3543,19 +3575,19 @@ msgstr ""
 msgid "Watermark Protection"
 msgstr ""
 
-#: admin/settings.php:1680
+#: admin/settings.php:1746
 msgid "Watermark Protection Engine"
 msgstr ""
 
-#: admin/settings.php:2175 admin/upgrade-to-pro.php:359
+#: admin/settings.php:2241 admin/upgrade-to-pro.php:359
 msgid "Watermark Security & Custom Typography"
 msgstr ""
 
-#: admin/settings.php:1728
+#: admin/settings.php:1794
 msgid "Watermark Text"
 msgstr ""
 
-#: admin/settings.php:1710
+#: admin/settings.php:1776
 msgid "Watermark Type"
 msgstr ""
 
@@ -3579,7 +3611,7 @@ msgstr ""
 msgid "When you paste a YouTube or Vimeo link and click \"Fetch Cover Thumbnail\", the plugin connects to the provider API, downloads the high-definition video cover, and sets it as the slide poster image."
 msgstr ""
 
-#: admin/settings.php:1856 admin/upgrade-to-pro.php:40
+#: admin/settings.php:1922 admin/upgrade-to-pro.php:40
 msgid "Why Upgrade? Explore What Pro Unlocks"
 msgstr ""
 
@@ -3591,11 +3623,11 @@ msgstr ""
 msgid "Width:"
 msgstr ""
 
-#: admin/settings.php:2124 admin/upgrade-to-pro.php:308
+#: admin/settings.php:2190 admin/upgrade-to-pro.php:308
 msgid "WooCommerce & Dynamic Content Feeds"
 msgstr ""
 
-#: admin/settings.php:1914 admin/upgrade-to-pro.php:98
+#: admin/settings.php:1980 admin/upgrade-to-pro.php:98
 msgid "WooCommerce & Dynamic Sliders"
 msgstr ""
 
@@ -3603,7 +3635,7 @@ msgstr ""
 msgid "WooCommerce is not active"
 msgstr ""
 
-#: admin/settings.php:2140 admin/upgrade-to-pro.php:324
+#: admin/settings.php:2206 admin/upgrade-to-pro.php:324
 msgid "WooCommerce Live Product Carousel (Price + Cart Button)"
 msgstr ""
 
@@ -3631,31 +3663,35 @@ msgstr ""
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: admin/settings.php:1886 admin/upgrade-to-pro.php:70
+#: admin/settings.php:1952 admin/upgrade-to-pro.php:70
 msgid "YouTube & Self-Hosted MP4"
 msgstr ""
 
-#: admin/settings.php:2089 admin/upgrade-to-pro.php:273
+#: admin/settings.php:2155 admin/upgrade-to-pro.php:273
 msgid "YouTube & YouTube Shorts Video Integration"
 msgstr ""
 
-#: admin/settings.php:2896
+#: admin/settings.php:2389
+msgid "YouTube (Pro Only)"
+msgstr ""
+
+#: admin/settings.php:2962
 msgid "YouTube and Self-Hosted videos are available in Ultimate Responsive Image Slider Pro. Free version supports Vimeo only."
 msgstr ""
 
-#: admin/settings.php:2866 admin/settings.php:3093
+#: admin/settings.php:2932 admin/settings.php:3159
 msgid "YouTube is a Pro Feature:"
 msgstr ""
 
-#: init.php:1171
+#: init.php:1173
 msgid "YouTube video integration is available in Ultimate Responsive Image Slider Pro. Free version supports Vimeo only."
 msgstr ""
 
-#: admin/settings.php:1461
+#: admin/settings.php:1527
 msgid "Zoom Active [PRO]"
 msgstr ""
 
-#: admin/settings.php:1134
+#: admin/settings.php:1200
 msgid "Zoom In [PRO]"
 msgstr ""
 

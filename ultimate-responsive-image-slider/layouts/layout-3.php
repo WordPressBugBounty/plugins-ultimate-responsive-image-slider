@@ -16,11 +16,17 @@ $slider_image_size = ! empty( $RISP_Image_Size ) ? $RISP_Image_Size : ( ! empty(
 $slides = urisp_load_slides( $post_id, isset( $RISP_L3_Slide_Order ) ? $RISP_L3_Slide_Order : 'ASC', $slider_image_size );
 $TotalImages = count( $slides );
 $Post_Title = get_the_title( $post_id );
-static $urisp_l3_instance_count = 0;
-$urisp_l3_instance_count++;
+if ( ! isset( $GLOBALS['urisp_l3_instance_counts'] ) || ! is_array( $GLOBALS['urisp_l3_instance_counts'] ) ) {
+	$GLOBALS['urisp_l3_instance_counts'] = array();
+}
+if ( ! isset( $GLOBALS['urisp_l3_instance_counts'][ $post_id ] ) ) {
+	$GLOBALS['urisp_l3_instance_counts'][ $post_id ] = 0;
+}
+$GLOBALS['urisp_l3_instance_counts'][ $post_id ]++;
+$urisp_l3_instance_count = $GLOBALS['urisp_l3_instance_counts'][ $post_id ];
 $slider_instance_id = ( $urisp_l3_instance_count > 1 ) ? $post_id . '-' . $urisp_l3_instance_count : $post_id;
+ob_start();
 ?>
-<script type="text/javascript">
 (function() {
 	function initSliderPro_<?php echo esc_js(str_replace('-', '_', $slider_instance_id)); ?>() {
 		if (typeof jQuery === 'undefined' || typeof jQuery.fn.sliderPro === 'undefined') {
@@ -131,6 +137,7 @@ $slider_instance_id = ( $urisp_l3_instance_count > 1 ) ? $post_id . '-' . $urisp
 			init: function() {
 				$slider.find('.urisp-frontend-loader-wrap').fadeOut(300);
 				$slider.find('.urisp-skeleton-loading').removeClass('urisp-skeleton-loading');
+				updateResponsiveSizeClasses();
 			},
 			gotoSlideComplete: function(event) {
 				if (typeof event.index !== 'undefined') {
@@ -143,6 +150,16 @@ $slider_instance_id = ( $urisp_l3_instance_count > 1 ) ? $post_id . '-' . $urisp
 				}
 			}
 		});
+
+		function updateResponsiveSizeClasses() {
+			var w = $slider.width();
+			if (!w) return;
+			$slider.toggleClass('sp-small-size', w <= 500);
+			$slider.toggleClass('sp-medium-size', w > 500 && w <= 1000);
+		}
+		updateResponsiveSizeClasses();
+		$slider.on('resize.sliderPro', updateResponsiveSizeClasses);
+		$(window).on('resize.urisp_' + '<?php echo esc_js(str_replace('-', '_', $slider_instance_id)); ?>', updateResponsiveSizeClasses);
 
 		setTimeout(function() {
 			$slider.find('.urisp-frontend-loader-wrap').fadeOut(200);
@@ -267,8 +284,14 @@ $slider_instance_id = ( $urisp_l3_instance_count > 1 ) ? $post_id . '-' . $urisp
 		initSliderPro_<?php echo esc_js(str_replace('-', '_', $slider_instance_id)); ?>();
 	}
 })();
-</script>
-<?php 
+<?php
+$slider_js = ob_get_clean();
+if ( ! is_admin() && ! wp_doing_ajax() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && wp_add_inline_script( 'wpfrank-uris-jquery-sliderPro-js', $slider_js ) ) {
+	// Enqueued cleanly in footer via wp_add_inline_script (immune to wptexturize/wpautop).
+} else {
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-escaped inline JS for admin preview / REST block render.
+	echo "<script type=\"text/javascript\">\n" . $slider_js . "\n</script>\n";
+}
 $s_id  = '#slider-pro-3-' . esc_attr($slider_instance_id);
 $s_cls = '.slider-pro-3-' . esc_attr($post_id);
 
@@ -600,27 +623,79 @@ ob_start();
 	font-family: <?php echo esc_attr($RISP_Font_Style); ?>;
 }
 
-@media (max-width: 860px) {
-	<?php echo esc_attr( $s_id ); ?> .sp-layer,
-	<?php echo esc_attr( $s_cls ); ?> .sp-layer {
-		font-size: 18px;
-	}
-	<?php echo esc_attr( $s_id ); ?> .hide-medium-screen,
-	<?php echo esc_attr( $s_cls ); ?> .hide-medium-screen {
-		display: none;
-	}
+/* Tablet / Medium Container (max 1000px) */
+<?php echo esc_attr( $s_id ); ?>.sp-medium-size .urisp-slide-caption-card,
+<?php echo esc_attr( $s_cls ); ?>.sp-medium-size .urisp-slide-caption-card {
+<?php if ( empty( $RISP_Show_Caption_Tablet ) ) : ?>
+	display: none !important;
+<?php else : ?>
+	padding: 12px 18px;
+	max-width: calc(100% - 28px) !important;
+	max-height: calc(100% - 24px) !important;
+	overflow-y: auto !important;
+<?php endif; ?>
 }
+<?php if ( ! empty( $RISP_Show_Caption_Tablet ) ) : ?>
+<?php echo esc_attr( $s_id ); ?>.sp-medium-size .urisp-slide-caption-card .title-in,
+<?php echo esc_attr( $s_cls ); ?>.sp-medium-size .urisp-slide-caption-card .title-in {
+	font-size: <?php echo absint( $RISP_Tablet_Title_Size ); ?>px !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-medium-size .urisp-slide-caption-card .desc-in,
+<?php echo esc_attr( $s_cls ); ?>.sp-medium-size .urisp-slide-caption-card .desc-in {
+	font-size: <?php echo absint( $RISP_Tablet_Desc_Size ); ?>px !important;
+}
+<?php endif; ?>
 
-@media (max-width: 640px) {
-	<?php echo esc_attr( $s_id ); ?> .sp-layer,
-	<?php echo esc_attr( $s_cls ); ?> .sp-layer {
-		font-size: 12px;
-	}
-	<?php echo esc_attr( $s_id ); ?> .hide-small-screen,
-	<?php echo esc_attr( $s_cls ); ?> .hide-small-screen {
-		display: none;
-	}
+/* Mobile & Narrow Widgets (max 500px container width) */
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card,
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card {
+<?php if ( empty( $RISP_Show_Caption_Mobile ) ) : ?>
+	display: none !important;
+<?php else : ?>
+	min-width: 0 !important;
+	max-width: calc(100% - 20px) !important;
+	max-height: calc(100% - 16px) !important;
+	overflow-y: auto !important;
+	padding: 8px 12px !important;
+	border-radius: 8px !important;
+<?php endif; ?>
 }
+<?php if ( ! empty( $RISP_Show_Caption_Mobile ) ) : ?>
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card[data-position^="top"],
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card[data-position^="top"] {
+	top: 8px !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card[data-position^="bottom"],
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card[data-position^="bottom"] {
+	bottom: 8px !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card[data-position*="Left"],
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card[data-position*="Left"] {
+	left: 10px !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card[data-position*="Right"],
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card[data-position*="Right"] {
+	right: 10px !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card[data-position*="Center"],
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card[data-position*="Center"] {
+	left: 0 !important;
+	right: 0 !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card .title-in,
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card .title-in {
+	font-size: <?php echo absint( $RISP_Mobile_Title_Size ); ?>px !important;
+	line-height: 1.25 !important;
+	margin-bottom: 4px !important;
+}
+<?php echo esc_attr( $s_id ); ?>.sp-small-size .urisp-slide-caption-card .desc-in,
+<?php echo esc_attr( $s_cls ); ?>.sp-small-size .urisp-slide-caption-card .desc-in {
+	font-size: <?php echo absint( $RISP_Mobile_Desc_Size ); ?>px !important;
+	line-height: 1.35 !important;
+}
+<?php endif; ?>
 <?php
 $slider_css = ob_get_clean();
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-sanitized generated CSS string.
@@ -730,7 +805,7 @@ if($TotalImages>0) {
 						}
 						$is_center = ( strpos( $align, 'Center' ) !== false );
 					?>
-					<div class="sp-layer sp-image-text urisp-slide-caption-card hide-small-screen" 
+					<div class="sp-layer sp-image-text urisp-slide-caption-card" 
 						data-position="<?php echo esc_attr( $align ); ?>"
 						<?php if ( ! $is_center ) { ?> data-horizontal="40" <?php } ?>
 						data-vertical="<?php echo esc_attr( $v_offset ); ?>"
@@ -744,7 +819,7 @@ if($TotalImages>0) {
 						<?php } ?>
 
 						<?php if ( $has_desc ) { ?>
-						<div class="desc-in hide-medium-screen"><?php echo wp_kses_post( $Desc ); ?></div>
+						<div class="desc-in"><?php echo wp_kses_post( $Desc ); ?></div>
 						<?php } ?>
 
 						<?php if ( $has_read_more || $has_cta ) { ?>
