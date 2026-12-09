@@ -341,8 +341,8 @@ ob_start();
 <?php echo esc_attr( $s_id ); ?> .urisp-slide-caption-card,
 <?php echo esc_attr( $s_cls ); ?> .urisp-slide-caption-card {
 	background: <?php echo esc_attr( function_exists( 'urisp_hex_to_rgba' ) ? urisp_hex_to_rgba( $RISP_Slide_In_Title_BG_Color, $RISP_BG_Color_Opacity ) : $RISP_Slide_In_Title_BG_Color ); ?> !important;
-	max-width: min(640px, 85%) !important;
-	min-width: 260px;
+	max-width: min(640px, calc(100% - 48px)) !important;
+	min-width: min(260px, calc(100% - 32px));
 	width: auto !important;
 	width: -webkit-fit-content !important;
 	width: -moz-fit-content !important;
@@ -362,6 +362,12 @@ ob_start();
 	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
 	z-index: 20;
 }
+<?php echo esc_attr( $s_id ); ?> .urisp-slide-caption-card[data-position*="Left"],
+<?php echo esc_attr( $s_id ); ?> .urisp-slide-caption-card[data-position*="Right"],
+<?php echo esc_attr( $s_cls ); ?> .urisp-slide-caption-card[data-position*="Left"],
+<?php echo esc_attr( $s_cls ); ?> .urisp-slide-caption-card[data-position*="Right"] {
+	max-width: min(640px, calc(100% - 80px)) !important;
+}
 
 <?php echo esc_attr( $s_id ); ?> .urisp-slide-caption-card .title-in,
 <?php echo esc_attr( $s_cls ); ?> .urisp-slide-caption-card .title-in {
@@ -379,6 +385,11 @@ ob_start();
 	white-space: normal !important;
 	word-wrap: break-word !important;
 	overflow-wrap: break-word !important;
+}
+
+<?php echo esc_attr( $s_id ); ?> .urisp-slide-caption-card .title-in:last-child,
+<?php echo esc_attr( $s_cls ); ?> .urisp-slide-caption-card .title-in:last-child {
+	margin-bottom: 0 !important;
 }
 
 <?php echo esc_attr( $s_id ); ?> .urisp-slide-caption-card .desc-in,
@@ -630,12 +641,18 @@ ob_start();
 	display: none !important;
 <?php else : ?>
 	padding: 12px 18px;
-	max-width: calc(100% - 28px) !important;
+	max-width: min(640px, calc(100% - 48px)) !important;
 	max-height: calc(100% - 24px) !important;
 	overflow-y: auto !important;
 <?php endif; ?>
 }
 <?php if ( ! empty( $RISP_Show_Caption_Tablet ) ) : ?>
+<?php echo esc_attr( $s_id ); ?>.sp-medium-size .urisp-slide-caption-card[data-position*="Left"],
+<?php echo esc_attr( $s_id ); ?>.sp-medium-size .urisp-slide-caption-card[data-position*="Right"],
+<?php echo esc_attr( $s_cls ); ?>.sp-medium-size .urisp-slide-caption-card[data-position*="Left"],
+<?php echo esc_attr( $s_cls ); ?>.sp-medium-size .urisp-slide-caption-card[data-position*="Right"] {
+	max-width: min(640px, calc(100% - 80px)) !important;
+}
 <?php echo esc_attr( $s_id ); ?>.sp-medium-size .urisp-slide-caption-card .title-in,
 <?php echo esc_attr( $s_cls ); ?>.sp-medium-size .urisp-slide-caption-card .title-in {
 	font-size: <?php echo absint( $RISP_Tablet_Title_Size ); ?>px !important;
@@ -724,7 +741,8 @@ if($TotalImages>0) {
 	$ken_burns_class = ! empty( $RISP_Ken_Burns ) ? ' urisp-has-kenburns urisp-kb-' . esc_attr( $RISP_Ken_Burns_Intensity ) : '';
 	$skin_preset_class = ( ! empty( $RISP_Skin_Preset ) && $RISP_Skin_Preset !== 'default' ) ? ' urisp-skin-' . esc_attr( $RISP_Skin_Preset ) : '';
 ?>
-	<div id="slider-pro-3-<?php echo esc_attr($slider_instance_id); ?>" class="slider-pro sp-no-js slider-pro-3-<?php echo esc_attr($post_id); ?> urisp-arrow-<?php echo esc_attr($RISP_Arrow_Style); ?><?php echo esc_attr( $ken_burns_class ); ?><?php echo esc_attr( $skin_preset_class ); ?>" data-slider-id="<?php echo esc_attr($post_id); ?>" role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr( get_the_title( $post_id ) ); ?>" tabindex="0">
+	<?php $full_width_class = ( isset( $current_width_mode ) && ( $current_width_mode === 'fullWidth' || $current_width_mode === 'fullWindow' ) ) ? ' alignfull' : ''; ?>
+	<div id="slider-pro-3-<?php echo esc_attr($slider_instance_id); ?>" class="slider-pro sp-no-js slider-pro-3-<?php echo esc_attr($post_id); ?> urisp-arrow-<?php echo esc_attr($RISP_Arrow_Style); ?><?php echo esc_attr( $ken_burns_class ); ?><?php echo esc_attr( $skin_preset_class ); ?><?php echo esc_attr( $full_width_class ); ?>" data-slider-id="<?php echo esc_attr($post_id); ?>" role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr( get_the_title( $post_id ) ); ?>" tabindex="0">
 		<?php urisp_render_frontend_loader_html( $post_id ); ?>
 		<!---- slides div start ---->
 		<div class="sp-slides aniimated-thumbnials">
@@ -804,8 +822,9 @@ if($TotalImages>0) {
 							$v_offset = '0';
 						}
 						$is_center = ( strpos( $align, 'Center' ) !== false );
+						$is_title_only = ( $has_title && ! $has_desc && ! $has_read_more && ! $has_cta );
 					?>
-					<div class="sp-layer sp-image-text urisp-slide-caption-card" 
+					<div class="sp-layer sp-image-text urisp-slide-caption-card<?php echo $is_title_only ? ' urisp-caption-title-only' : ''; ?>" 
 						data-position="<?php echo esc_attr( $align ); ?>"
 						<?php if ( ! $is_center ) { ?> data-horizontal="40" <?php } ?>
 						data-vertical="<?php echo esc_attr( $v_offset ); ?>"

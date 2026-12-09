@@ -493,26 +493,31 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                             'title' => __( 'Layout 1: Standard', 'ultimate-responsive-image-slider' ),
                             'desc'  => __( 'Flagship slider with bottom title & desc navigation tabs', 'ultimate-responsive-image-slider' ),
                             'img'   => RISP_PLUGIN_URL . 'assets/img/layout-1.jpg',
+                            'demo'  => 'https://wpfrank.com/demo/ultimate-responsive-image-slider-pro/',
                         ),
                         2 => array(
                             'title' => __( 'Layout 2: Grid', 'ultimate-responsive-image-slider' ),
                             'desc'  => __( 'Multi-column thumbnail gallery grid with lightbox modal', 'ultimate-responsive-image-slider' ),
                             'img'   => RISP_PLUGIN_URL . 'assets/img/layout-2.jpg',
+                            'demo'  => 'https://wpfrank.com/demo/ultimate-responsive-image-slider-pro/layout-two/',
                         ),
                         3 => array(
                             'title' => __( 'Layout 3: Thumbnails', 'ultimate-responsive-image-slider' ),
                             'desc'  => __( 'Classic responsive slider with horizontal bottom thumbnails', 'ultimate-responsive-image-slider' ),
                             'img'   => RISP_PLUGIN_URL . 'assets/img/layout-3.jpg',
+                            'demo'  => 'https://wpfrank.com/demo/ultimate-responsive-image-slider-pro/layout-three/',
                         ),
                         4 => array(
                             'title' => __( 'Layout 4: Filmstrip', 'ultimate-responsive-image-slider' ),
                             'desc'  => __( 'Vertical / side-docked thumbnails filmstrip layout', 'ultimate-responsive-image-slider' ),
                             'img'   => RISP_PLUGIN_URL . 'assets/img/layout-4.jpg',
+                            'demo'  => 'https://wpfrank.com/demo/ultimate-responsive-image-slider-pro/layout-four/',
                         ),
                         5 => array(
                             'title' => __( 'Layout 5: Carousel', 'ultimate-responsive-image-slider' ),
                             'desc'  => __( 'Dynamic perspective carousel with multi-slide visible view', 'ultimate-responsive-image-slider' ),
                             'img'   => RISP_PLUGIN_URL . 'assets/img/layout-5.jpg',
+                            'demo'  => 'https://wpfrank.com/demo/ultimate-responsive-image-slider-pro/layout-five/',
                         ),
                     );
                     foreach ( $layouts as $layout_id => $layout_data ) :
@@ -528,13 +533,19 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                         <img src="<?php echo esc_url( $layout_data['img'] ); ?>" alt="<?php echo esc_attr( $layout_data['title'] ); ?>" loading="lazy">
                         <strong><?php echo esc_html( $layout_data['title'] ); ?></strong>
                         <span class="urisp-layout-card-desc"><?php echo esc_html( $layout_data['desc'] ); ?></span>
-                        <?php if ( $is_free_layout ) : ?>
-                            <span class="urisp-layout-active-badge"><?php esc_html_e( 'Active', 'ultimate-responsive-image-slider' ); ?></span>
-                        <?php else : ?>
-                            <a href="https://wpfrank.com/plugins/ultimate-responsive-image-slider-pro/" target="_blank" class="urisp-layout-active-badge urisp-pro-link" style="background: #fef3c7; color: #b45309; text-decoration: none;" onclick="event.stopPropagation();">
-                                <?php esc_html_e( 'Unlock in Pro', 'ultimate-responsive-image-slider' ); ?> &rarr;
+                        <div class="urisp-layout-card-footer">
+                            <?php if ( $is_free_layout ) : ?>
+                                <span class="urisp-layout-active-badge"><?php esc_html_e( 'Active', 'ultimate-responsive-image-slider' ); ?></span>
+                            <?php else : ?>
+                                <a href="https://wpfrank.com/plugins/ultimate-responsive-image-slider-pro/" target="_blank" rel="noopener noreferrer" class="urisp-layout-active-badge urisp-pro-link" style="background: #fef3c7; color: #b45309; text-decoration: none;" onclick="event.stopPropagation();">
+                                    <?php esc_html_e( 'Unlock in Pro', 'ultimate-responsive-image-slider' ); ?> &rarr;
+                                </a>
+                            <?php endif; ?>
+                            <a href="<?php echo esc_url( $layout_data['demo'] ); ?>" target="_blank" rel="noopener noreferrer" class="urisp-layout-demo-btn" onclick="event.stopPropagation();">
+                                <span class="dashicons dashicons-external" aria-hidden="true"></span>
+                                <span><?php esc_html_e( 'Live Demo', 'ultimate-responsive-image-slider' ); ?></span>
                             </a>
-                        <?php endif; ?>
+                        </div>
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -811,7 +822,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                 <h5><i class="dashicons dashicons-editor-expand"></i> <?php esc_html_e('Slider Sizing Mode', 'ultimate-responsive-image-slider'); ?></h5>
                 <p><?php esc_html_e('Choose how the slider expands across the page: inside your theme container, edge-to-edge full width, or full window.', 'ultimate-responsive-image-slider'); ?></p>
             </div>
-            <div class="urisp-setting-field">
+            <div class="urisp-setting-field urisp-flex-column" style="gap:6px;">
                 <div class="urisp-segmented-control" id="urisp-width-mode-control">
                     <input type="radio" id="width_mode_custom" name="urisp_settings[width_mode]" value="custom" <?php checked(empty($settings['width_mode']) || ($settings['width_mode'] !== 'fullWidth' && $settings['width_mode'] !== 'fullWindow'), true); ?>>
                     <label for="width_mode_custom" title="<?php esc_attr_e('Fits within your theme page container (Max Width)', 'ultimate-responsive-image-slider'); ?>">
@@ -831,7 +842,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                         <span><?php esc_html_e('Full Screen (Window)', 'ultimate-responsive-image-slider'); ?></span>
                     </label>
                 </div>
-                <p id="urisp-width-mode-hint" class="description" style="margin-top:8px; font-size:12px; color:#64748b; line-height:1.5;">
+                <p id="urisp-width-mode-hint" class="description" style="margin:4px 0 0 0; font-size:12px; color:#64748b; line-height:1.5;">
                     <!-- Updated dynamically via JS -->
                 </p>
             </div>
@@ -896,7 +907,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                 <h5><i class="dashicons dashicons-editor-expand"></i> <?php esc_html_e('Height Sizing Mode', 'ultimate-responsive-image-slider'); ?></h5>
                 <p><?php esc_html_e('Choose how the slider height adapts on different screens and devices.', 'ultimate-responsive-image-slider'); ?></p>
             </div>
-            <div class="urisp-setting-field">
+            <div class="urisp-setting-field urisp-flex-column" style="gap:6px;">
                 <div class="urisp-segmented-control" id="urisp-height-mode-control">
                     <input type="radio" id="height_mode_custom" name="urisp_settings[height_mode]" value="custom" <?php checked(empty($settings['height_mode']) || ($settings['height_mode'] !== 'auto' && $settings['height_mode'] !== 'fixed'), true); ?>>
                     <label for="height_mode_custom" title="<?php esc_attr_e('Scales height proportionally maintaining aspect ratio on all devices (Recommended)', 'ultimate-responsive-image-slider'); ?>">
@@ -916,7 +927,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                         <span><?php esc_html_e('Fixed Height', 'ultimate-responsive-image-slider'); ?></span>
                     </label>
                 </div>
-                <p id="urisp-height-mode-hint" class="description" style="margin-top:8px; font-size:12px; color:#64748b; line-height:1.5;">
+                <p id="urisp-height-mode-hint" class="description" style="margin:4px 0 0 0; font-size:12px; color:#64748b; line-height:1.5;">
                     <!-- Updated dynamically via JS -->
                 </p>
             </div>
@@ -1007,8 +1018,8 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                 <h5><i class="dashicons dashicons-editor-bold"></i> <?php esc_html_e('Font Style', 'ultimate-responsive-image-slider'); ?></h5>
                 <p><?php esc_html_e('Select typography for slide titles and descriptions, choose accessibility presets, or upload a custom font.', 'ultimate-responsive-image-slider'); ?></p>
             </div>
-            <div class="urisp-setting-field">
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <div class="urisp-setting-field urisp-flex-column" style="gap: 10px; width: 100%;">
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%;">
                     <select name="urisp_settings[font_style]" id="urisp_font_style_select" style="min-width: 260px;">
                         <?php 
                         $grouped_fonts = urisp_fonts()->get_grouped_fonts_for_select();
@@ -1058,7 +1069,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                 </div>
 
                 <!-- Live Preview of Selected Typography -->
-                <div id="urisp-font-preview-box" style="margin-top: 10px; padding: 10px 14px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; font-size: 15px; line-height: 1.5; color: #0f172a; font-family: '<?php echo esc_attr( ! empty( $settings['font_style'] ) ? $settings['font_style'] : ( ! empty( $settings['font_family'] ) ? $settings['font_family'] : 'Arial' ) ); ?>', sans-serif; transition: font-family 0.2s ease;">
+                <div id="urisp-font-preview-box" style="width: 100%; box-sizing: border-box; padding: 10px 14px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; font-size: 15px; line-height: 1.5; color: #0f172a; font-family: '<?php echo esc_attr( ! empty( $settings['font_style'] ) ? $settings['font_style'] : ( ! empty( $settings['font_family'] ) ? $settings['font_family'] : 'Arial' ) ); ?>', sans-serif; transition: font-family 0.2s ease;">
                     <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-bottom: 4px; font-weight: 600;">
                         <?php esc_html_e( 'Live Preview:', 'ultimate-responsive-image-slider' ); ?> <span id="urisp-current-font-label" style="color: #6366f1;"><?php echo esc_html( ! empty( $settings['font_style'] ) ? $settings['font_style'] : ( ! empty( $settings['font_family'] ) ? $settings['font_family'] : 'Arial' ) ); ?></span>
                     </div>
@@ -1700,7 +1711,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
     </div>
 
     <!-- Card 3: Reset All Settings to Defaults -->
-    <div class="urisp-card" style="border-left: 4px solid #ef4444; background: #fffaf0;">
+    <div class="urisp-card" style="border: 1px solid #fecaca; background: #fffaf0;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
             <div>
                 <h3 style="margin: 0 0 5px 0; color: #b91c1c; display: flex; align-items: center; gap: 8px;">
@@ -1795,7 +1806,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                     <p><?php esc_html_e('Enter copyright or brand text. TrueType font OpenSans-Bold is applied with a smooth drop-shadow for contrast on any background.', 'ultimate-responsive-image-slider'); ?></p>
                 </div>
                 <div class="urisp-setting-field">
-                    <input type="text" disabled readonly class="urisp-input-styled" value="<?php echo esc_attr(!empty($settings['watermark_text']) ? $settings['watermark_text'] : '© ' . get_bloginfo('name')); ?>" placeholder="e.g. © 2026 My Brand" style="max-width: 380px;">
+                    <input type="text" disabled readonly class="urisp-input-styled" value="<?php echo esc_attr(!empty($settings['watermark_text']) ? $settings['watermark_text'] : '© ' . get_bloginfo('name')); ?>" placeholder="e.g. © 2026 My Brand" style="width: 50%;">
                 </div>
             </div>
 
@@ -2356,7 +2367,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
     <div class="urisp-modal-content">
         <div class="urisp-modal-header">
             <h3><span class="dashicons dashicons-edit"></span> <?php esc_html_e('Edit Slide Details', 'ultimate-responsive-image-slider'); ?></h3>
-            <button type="button" class="urisp-modal-close">&times;</button>
+            <button type="button" class="urisp-modal-close" aria-label="<?php esc_attr_e('Close modal', 'ultimate-responsive-image-slider'); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
         </div>
         <div class="urisp-modal-body">
             <div class="urisp-modal-preview-wrapper" style="position: relative;">
@@ -2384,7 +2395,7 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                             <span class="dashicons dashicons-video-alt3" style="color: #4f46e5; vertical-align: middle;"></span>
                             <?php esc_html_e('Video Type', 'ultimate-responsive-image-slider'); ?>
                         </label>
-                        <select id="urisp-modal-video-provider" class="urisp-input-styled" style="width: 100%; padding: 7px 10px; font-size: 13px;">
+                        <select id="urisp-modal-video-provider" class="urisp-input-styled">
                             <option value="vimeo" selected="selected"><?php esc_html_e('Vimeo (Active in Free)', 'ultimate-responsive-image-slider'); ?></option>
                             <option value="youtube" disabled><?php esc_html_e('YouTube (Pro Only)', 'ultimate-responsive-image-slider'); ?></option>
                             <option value="self_hosted" disabled><?php esc_html_e('Self-Hosted MP4 / WebM (Pro Only)', 'ultimate-responsive-image-slider'); ?></option>
@@ -2867,7 +2878,7 @@ jQuery(document).ready(function($) {
         }
         $('#urisp-modal-video-input').val(videoUrl);
 
-        var detectedProvider = 'youtube';
+        var detectedProvider = 'vimeo';
         if (videoUrl) {
             if (videoUrl.match(/vimeo\.com/i)) {
                 detectedProvider = 'vimeo';

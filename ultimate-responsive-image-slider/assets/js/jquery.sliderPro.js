@@ -288,9 +288,13 @@
 			if ( typeof ResizeObserver !== 'undefined' ) {
 				this._fullWidthObserver = new ResizeObserver(function() {
 					if ( that.settings.responsive === true && ( that.settings.forceSize === 'fullWidth' || that.settings.forceSize === 'fullWindow' ) ) {
-						var currentWinWidth = $( window ).width();
+						var currentWinWidth = document.documentElement.clientWidth || $( window ).width();
 						if ( that._lastFullWidthViewport !== currentWinWidth ) {
-							that.resize();
+							window.requestAnimationFrame(function() {
+								if ( that.settings && ( that.settings.forceSize === 'fullWidth' || that.settings.forceSize === 'fullWindow' ) ) {
+									that.resize();
+								}
+							});
 						}
 					}
 				});
@@ -561,17 +565,28 @@
 
 		// Expand slider to exact viewport width without theme max-width clamping or stale left offset.
 		_applyFullWidthSize: function() {
-			var viewportWidth = $( window ).width();
+			var viewportWidth = document.documentElement.clientWidth || $( window ).width();
 			this._lastFullWidthViewport = viewportWidth;
 
-			this.$slider.css({
-				'margin': 0,
-				'marginLeft': 0,
-				'width': viewportWidth,
-				'max-width': 'none'
-			});
+			var el = this.$slider[0];
+			if ( el && el.style && typeof el.style.setProperty === 'function' ) {
+				el.style.setProperty( 'margin', '0px', 'important' );
+				el.style.setProperty( 'margin-left', '0px', 'important' );
+				el.style.setProperty( 'margin-right', '0px', 'important' );
+				el.style.setProperty( 'width', viewportWidth + 'px', 'important' );
+				el.style.setProperty( 'max-width', 'none', 'important' );
 
-			this.$slider.css( 'marginLeft', - this.$slider.offset().left );
+				var leftOffset = Math.round( this.$slider.offset().left );
+				el.style.setProperty( 'margin-left', ( - leftOffset ) + 'px', 'important' );
+			} else {
+				this.$slider.css({
+					'margin': 0,
+					'marginLeft': 0,
+					'width': viewportWidth,
+					'max-width': 'none'
+				});
+				this.$slider.css( 'marginLeft', - Math.round( this.$slider.offset().left ) );
+			}
 		},
 
 		// Called when the slider needs to resize

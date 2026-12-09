@@ -519,18 +519,21 @@
 }
 
 /* Modern Select Boxes */
-.urisp-settings-wrapper select {
+.wp-core-ui .urisp-settings-wrapper select,
+.urisp-settings-wrapper select,
+.wp-core-ui .urisp-modal-body select.urisp-input-styled,
+.urisp-modal-body select.urisp-input-styled {
     padding: 3px 35px 3px 12px;
     border-radius: var(--urisp-radius-sm);
     border: 1px solid var(--urisp-border);
-    border-left: 4px solid var(--urisp-primary);
     background: #f8fafc url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234f46e5%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 12px center;
     background-size: 12px auto;
     font-size: 13px;
     font-weight: 600;
     color: var(--urisp-primary);
-    appearance: none;
-    -webkit-appearance: none;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
     transition: var(--urisp-transition);
     outline: none;
     height: auto;
@@ -1253,8 +1256,8 @@
 }
 
 .urisp-modal-close {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     background: #f1f5f9;
     border: none;
     border-radius: 50%;
@@ -1263,17 +1266,31 @@
     line-height: 1;
     color: var(--urisp-text-muted);
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0;
+    flex-shrink: 0;
 }
 
-.urisp-modal-close:hover {
+.urisp-modal-close .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.urisp-modal-close:hover,
+.urisp-modal-close:focus-visible {
     background: #fee2e2;
     color: #ef4444;
-    transform: rotate(90deg);
+    outline: 2px solid #ef4444;
+    outline-offset: 2px;
 }
 
 .urisp-modal-body {
@@ -1299,9 +1316,9 @@
 
 #urisp-modal-thumb-badge {
     position: absolute;
-    top: 8px !important;
-    right: 8px !important;
-    bottom: auto !important;
+    top: 8px;
+    right: 8px;
+    bottom: auto;
     z-index: 5;
 }
 
@@ -1321,6 +1338,17 @@
     font-weight: 600;
     font-size: 13px;
     color: var(--urisp-text);
+}
+
+.urisp-modal-body select.urisp-input-styled {
+    width: 100%;
+    max-width: 100%;
+    height: 38px;
+    min-height: 38px;
+    line-height: 1.4;
+    padding: 6px 32px 6px 12px;
+    box-sizing: border-box;
+    text-overflow: ellipsis;
 }
 
 .urisp-modal-footer {
@@ -2242,48 +2270,48 @@
 }
 
 .post-type-ris_gallery .wp-list-table .row-actions span {
-    float: none !important;
-    position: static !important;
-    display: inline !important;
-    margin: 0 !important;
+    float: none;
+    position: static;
+    display: inline;
+    margin: 0;
 }
 
 .post-type-ris_gallery .wp-list-table .row-actions span.urisp_preview a {
-    color: #6366f1 !important;
-    font-weight: 600 !important;
+    color: #6366f1;
+    font-weight: 600;
 }
 
 .post-type-ris_gallery .wp-list-table .row-actions span.urisp_preview a:hover {
-    color: #4f46e5 !important;
-    text-decoration: underline !important;
+    color: #4f46e5;
+    text-decoration: underline;
 }
 
 .post-type-ris_gallery .urisp-copy-btn:hover {
-    background: #e2e8f0 !important;
-    border-color: #94a3b8 !important;
-    color: #0f172a !important;
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #0f172a;
 }
 
 .post-type-ris_gallery .urisp-copy-btn.urisp-copied {
-    background: #f0fdf4 !important;
-    border-color: #10b981 !important;
-    color: #10b981 !important;
+    background: #f0fdf4;
+    border-color: #10b981;
+    color: #10b981;
 }
 
 .post-type-ris_gallery .urisp-copy-btn.urisp-copied .dashicons {
-    color: #10b981 !important;
+    color: #10b981;
 }
 
 .post-type-ris_gallery .wp-list-table .urisp-copy-btn:hover,
 .post-type-ris_gallery .wp-list-table .urisp-clone-btn:hover {
-    background: #f1f5f9 !important;
-    border-color: #94a3b8 !important;
-    color: #0f172a !important;
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #0f172a;
 }
 
 .post-type-ris_gallery .wp-list-table .urisp-clone-btn {
-    margin: 0 !important;
-    vertical-align: middle !important;
+    margin: 0;
+    vertical-align: middle;
 }
 
 .post-type-ris_gallery .wp-list-table .urisp-code-badge {
@@ -3417,14 +3445,7 @@
 }
 
 .urisp-layout-card input[type="radio"] {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    accent-color: #6366f1;
-    cursor: pointer;
-    margin: 0;
-    width: 17px;
-    height: 17px;
+    display: none;
 }
 
 .urisp-layout-card img {
@@ -3457,22 +3478,137 @@
     margin-bottom: 10px;
 }
 
-.urisp-layout-card .urisp-layout-active-badge {
+.urisp-layout-card .urisp-layout-card-footer {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.urisp-layout-card .urisp-layout-active-badge {
     font-size: 10.5px;
     font-weight: 800;
     background: #f1f5f9;
     color: #64748b;
-    padding: 3px 10px;
+    padding: 4px 10px;
     border-radius: 6px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
     transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.urisp-layout-card .urisp-layout-demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    border: none;
+    padding: 7px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    transition: all 0.2s ease;
+}
+
+.urisp-layout-card .urisp-layout-demo-btn .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    color: #ffffff;
+}
+
+.urisp-layout-card .urisp-layout-demo-btn:hover,
+.urisp-layout-card .urisp-layout-demo-btn:focus-visible {
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.38);
 }
 
 .urisp-layout-card.selected .urisp-layout-active-badge {
-    background: #6366f1 !important;
-    color: #ffffff !important;
+    background: #6366f1;
+    color: #ffffff;
+}
+
+/* Copy Shortcode Button Global Styling */
+.wp-core-ui button.button.urisp-copy-btn,
+.urisp-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+    min-height: 28px;
+    line-height: 1;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 12px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+.wp-core-ui button.button.urisp-copy-btn:hover,
+.wp-core-ui button.button.urisp-copy-btn:focus,
+.urisp-copy-btn:hover,
+.urisp-copy-btn:focus {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.wp-core-ui button.button.urisp-copy-btn .dashicons,
+.urisp-copy-btn .dashicons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    line-height: 14px;
+    color: #6366f1;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.wp-core-ui button.button.urisp-copy-btn .urisp-copy-label,
+.urisp-copy-btn .urisp-copy-label {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.wp-core-ui button.button.urisp-copy-btn.is-copied,
+.urisp-copy-btn.is-copied {
+    background: #10b981;
+    color: #ffffff;
+    border-color: #059669;
+}
+
+.wp-core-ui button.button.urisp-copy-btn.is-copied .dashicons,
+.wp-core-ui button.button.urisp-copy-btn.is-copied .urisp-copy-label,
+.urisp-copy-btn.is-copied .dashicons,
+.urisp-copy-btn.is-copied .urisp-copy-label {
+    color: #ffffff;
 }
 
 /* ==========================================================================

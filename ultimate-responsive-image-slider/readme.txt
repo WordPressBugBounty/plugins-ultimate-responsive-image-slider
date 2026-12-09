@@ -3,15 +3,15 @@ Contributors: FARAZFRANK, awordpresslife, razipathhan, hanif0991, muhammadshahid
 Author: FARAZFRANK
 Tags: slider, image slider, responsive slider, photo gallery, carousel
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.3
+Stable tag: 4.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ultimate-responsive-image-slider
 Domain Path: /languages/
 
-Drag & drop responsive WordPress image slider, photo gallery & carousel plugin. Unlimited sliders, thumbnail navigation, Vimeo slides & live preview!
+Drag & drop responsive WordPress image slider, photo slider & carousel slider. Unlimited sliders, thumbnail navigation, Vimeo slider & live preview!
 
 == Description ==
 
@@ -218,6 +218,15 @@ The Free version includes Layout 3 (bottom thumbnail slider), Vimeo videos, resp
 
 == Changelog ==
 
+= 4.0.4 =
+* Release date: December 9, 2026
+* Feature: Added eye-catching **Live Demo** buttons to all 5 Slider Layout cards in **General & Layout** linking directly to each layout's live demo on `wpfrank.com`, and hid the redundant top-left radio circle on the active layout card.
+* Fix: Resolved Full Width (`fullWidth` / `fullWindow`) slider left gap, right-side clipping, and page horizontal scrollbar on WordPress Block Themes (`.is-layout-constrained`) by adding the `alignfull` class, applying `!important` negative margins in `_applyFullWidthSize()`, using `overflow-x: clip`, and wrapping the `ResizeObserver` resize call in `requestAnimationFrame`.
+* Fix: Resolved slide caption cards touching the opposite slide border on Left/Right-aligned and tablet/medium (`.sp-medium-size`) sliders using `max-width: min(640px, calc(100% - 80px))`, and fixed title-only caption boxes (`.urisp-caption-title-only`, `.title-in:last-child`) for balanced top/bottom and left/right padding.
+* Fix: Fixed **Edit Slide Details** modal Video Type dropdown defaulting to disabled `YouTube (Pro Only)` instead of `Vimeo (Active in Free)` for new video slides.
+* UI/UX & CSS Hygiene: Polished Slider/Height Sizing Mode hint stacking, full-width Typography Live Preview box, Reset All Settings card border, 50% Watermark Text input width, accessible modal close dashicon button, Copy Shortcode button icon/label alignment, and removed redundant `!important` rules across `urisp-admin.css` and `urisp-modern.css`.
+* Compliance: Updated `Tested up to: 7.2` in `readme.txt` and `README.md`.
+
 = 4.0.3 =
 * Release date: December 3, 2026
 * Fix: Resolved `Uncaught SyntaxError: Invalid or unexpected token` (`&#038;&#038;`) on WordPress Block Themes (such as Twenty Twenty-Five) by registering frontend assets inside `uris_shortcode()` and enqueuing slider initialization scripts via `wp_add_inline_script()` in the footer, completely bypassing `wptexturize()` and `wpautop()`.
@@ -341,6 +350,9 @@ For the complete changelog of earlier versions, please visit our [website](https
 ---
 
 == Upgrade Notice ==
+
+= 4.0.4 =
+Recommended update: adds Live Demo buttons to all Slider Layout cards, fixes Full Width slider alignment & horizontal scrollbar on Block Themes, fixes caption box border spacing & title-only padding, fixes modal Video Type default to Vimeo, updates Tested up to 7.2, and polishes admin CSS.
 
 = 4.0.3 =
 Important compatibility fix for WordPress Block Themes (prevents inline script syntax errors from wptexturize) and full WordPress Plugin Check header/compliance alignment.
