@@ -51,10 +51,12 @@ class URIS_Free {
 			add_action( 'wp_ajax_uris_clone_slider', array(&$this, 'uris_clone_slider') );
 			add_action( 'admin_notices', array(&$this, 'urisp_admin_notices') );
 			
-				add_action('wp_ajax_urisp_render_preview', array(&$this, 'urisp_render_preview'));
+			add_action('wp_ajax_urisp_render_preview', array(&$this, 'urisp_render_preview'));
 			add_action('wp_ajax_urisp_ajax_save_settings', array(&$this, 'urisp_ajax_save_settings'));
+			add_action('wp_ajax_urisp_save_slides_batch', array(&$this, 'urisp_ajax_save_slides_batch'));
 			add_action('wp_ajax_urisp_ajax_upload_file', array(&$this, 'urisp_ajax_upload_file'));
 			add_action('wp_ajax_urisp_fetch_video_thumbnail', array(&$this, 'urisp_ajax_fetch_video_thumbnail'));
+			add_action('before_delete_post', array(&$this, 'urisp_on_delete_slider'));
 		}
 	}
 	
@@ -79,7 +81,7 @@ class URIS_Free {
 		}
 
 		$post_id = ( isset( $post ) && isset( $post->ID ) ) ? $post->ID : 0;
-		$ver = defined( 'RISP_PLUGIN_VER' ) ? RISP_PLUGIN_VER : '4.0.4';
+		$ver = defined( 'RISP_PLUGIN_VER' ) ? RISP_PLUGIN_VER : '4.0.5';
 		$css_file = defined( 'RISP_PLUGIN_DIR_PATH' ) ? RISP_PLUGIN_DIR_PATH . 'assets/css/urisp-modern.css' : '';
 		$modern_ver = ( $css_file && file_exists( $css_file ) ) ? filemtime( $css_file ) : $ver;
 		wp_enqueue_style( 'wpfrank-urisp-admin-css', RISP_PLUGIN_URL . 'assets/css/urisp-admin.css', array(), $ver );
@@ -162,19 +164,28 @@ class URIS_Free {
 
 		wp_enqueue_script( 'wpfrank-urisp-ajax-script', RISP_PLUGIN_URL . 'assets/js/uris-ajax-script.js', array( 'jquery', 'wpfrank-urisp-modal-js' ), $ver, true );
 		wp_localize_script( 'wpfrank-urisp-ajax-script', 'uris_ajax_object', array(
-			'ajax_url'      => admin_url( 'admin-ajax.php' ),
-			'nonce'         => wp_create_nonce( 'urisp_ajax_nonce' ),
-			'preview_nonce' => wp_create_nonce( 'urisp_preview_nonce' ),
-			'post_id'       => $post_id,
-			'i18n'          => array(
-				'config_error'  => __( 'Configuration error: Slider AJAX parameters are not loaded.', 'ultimate-responsive-image-slider' ),
-				'clone_confirm' => __( 'Are you sure you want to duplicate this slider?', 'ultimate-responsive-image-slider' ),
-				'clone_success' => __( 'Slider duplicated successfully in draft.', 'ultimate-responsive-image-slider' ),
-				'cloning'       => __( 'Duplicating...', 'ultimate-responsive-image-slider' ),
-				'edit_cloned'   => __( 'Edit Duplicated Slider', 'ultimate-responsive-image-slider' ),
-				'all_sliders'   => __( 'All Sliders', 'ultimate-responsive-image-slider' ),
-				'clone_error'   => __( 'An unexpected server error occurred while duplicating the slider.', 'ultimate-responsive-image-slider' ),
-				'preview_error' => __( 'Failed to update live preview. Please update the post manually.', 'ultimate-responsive-image-slider' ),
+			'ajax_url'             => admin_url( 'admin-ajax.php' ),
+			'nonce'                => wp_create_nonce( 'urisp_ajax_nonce' ),
+			'images_nonce'         => wp_create_nonce( 'urisp_save_images' ),
+			'preview_nonce'        => wp_create_nonce( 'urisp_preview_nonce' ),
+			'post_id'              => $post_id,
+			'batch_size'           => max( 25, absint( apply_filters( 'urisp_save_batch_size', 150 ) ) ),
+			'json_threshold_count' => 200,
+			'json_threshold_bytes' => 256000,
+			'i18n'                 => array(
+				'config_error'           => __( 'Configuration error: Slider AJAX parameters are not loaded.', 'ultimate-responsive-image-slider' ),
+				'clone_confirm'          => __( 'Are you sure you want to duplicate this slider?', 'ultimate-responsive-image-slider' ),
+				'clone_success'          => __( 'Slider duplicated successfully in draft.', 'ultimate-responsive-image-slider' ),
+				'cloning'                => __( 'Duplicating...', 'ultimate-responsive-image-slider' ),
+				'edit_cloned'            => __( 'Edit Duplicated Slider', 'ultimate-responsive-image-slider' ),
+				'all_sliders'            => __( 'All Sliders', 'ultimate-responsive-image-slider' ),
+				'clone_error'            => __( 'An unexpected server error occurred while duplicating the slider.', 'ultimate-responsive-image-slider' ),
+				'preview_error'          => __( 'Failed to update live preview. Please update the post manually.', 'ultimate-responsive-image-slider' ),
+				'saving_slides'          => __( 'Saving Slides...', 'ultimate-responsive-image-slider' ),
+				'saving_slides_progress' => __( 'Saving slides: %1$d / %2$d', 'ultimate-responsive-image-slider' ),
+				'saving_slides_commit'   => __( 'Finalizing gallery...', 'ultimate-responsive-image-slider' ),
+				'saving_slides_retry'    => __( 'Reducing batch size to %d and retrying...', 'ultimate-responsive-image-slider' ),
+				'saving_slides_error'    => __( 'Failed to save slides. Your existing gallery was NOT modified. Please try again.', 'ultimate-responsive-image-slider' ),
 			),
 		) );
 	}
@@ -714,6 +725,253 @@ class URIS_Free {
 		die;
 	}
 
+	/**
+	 * Tracks last slide save validation/truncation error for AJAX callers.
+	 *
+	 * @var string
+	 */
+	private $last_slide_save_error = '';
+
+	/**
+	 * Checks whether a video slide item contains a non-Vimeo URL (Pro-only in Free).
+	 *
+	 * @param string $slide_type Raw slide type.
+	 * @param string $video_url  Raw video URL.
+	 * @return bool True if disallowed in Free version.
+	 */
+	private function is_disallowed_free_video( $slide_type, $video_url ) {
+		$slide_type = sanitize_key( (string) $slide_type );
+		$video_url  = esc_url_raw( (string) $video_url );
+		if ( 'video' !== $slide_type || '' === $video_url ) {
+			return false;
+		}
+		return ! preg_match( '/(?:vimeo\.com\/(?:video\/)?)([0-9]+)/i', $video_url );
+	}
+
+	/**
+	 * Sanitize a single slide payload into the canonical Free ris_all_photos_details schema.
+	 *
+	 * @param array $raw     Raw slide associative array.
+	 * @param bool  $unslash Whether values still carry WP POST slashes (true for legacy POST arrays, false for json_decode output).
+	 * @return array Sanitized slide array.
+	 */
+	private function sanitize_slide_item( $raw, $unslash = false ) {
+		$maybe_unslash = function( $val ) use ( $unslash ) {
+			$str = (string) $val;
+			return $unslash ? wp_unslash( $str ) : $str;
+		};
+
+		$slide_id        = isset( $raw['rpgp_image_id'] ) ? absint( $raw['rpgp_image_id'] ) : 0;
+		$slide_title     = isset( $raw['slide_title'] ) ? sanitize_text_field( $maybe_unslash( $raw['slide_title'] ) ) : '';
+		$slide_desc      = isset( $raw['slide_desc'] ) ? wp_kses_post( $maybe_unslash( $raw['slide_desc'] ) ) : '';
+		$slide_link      = isset( $raw['rpgp_external_link'] ) ? esc_url_raw( $maybe_unslash( $raw['rpgp_external_link'] ) ) : '';
+		$slide_alt       = isset( $raw['slide_alt'] ) ? sanitize_text_field( $maybe_unslash( $raw['slide_alt'] ) ) : '';
+		$raw_type        = isset( $raw['slide_type'] ) ? $maybe_unslash( $raw['slide_type'] ) : 'image';
+		$slide_type      = in_array( $raw_type, array( 'image', 'video' ), true ) ? sanitize_key( $raw_type ) : 'image';
+		$slide_video_url = isset( $raw['video_url'] ) ? esc_url_raw( $maybe_unslash( $raw['video_url'] ) ) : '';
+
+		if ( 'video' === $slide_type ) {
+			// Free version strictly supports Vimeo.
+			if ( ! preg_match( '/(?:vimeo\.com\/(?:video\/)?)([0-9]+)/i', $slide_video_url ) ) {
+				$slide_type      = 'image';
+				$slide_video_url = '';
+			}
+		}
+
+		$orig_image_id   = isset( $raw['orig_image_id'] ) ? absint( $raw['orig_image_id'] ) : $slide_id;
+		$orig_image_url  = isset( $raw['orig_image_url'] ) ? esc_url_raw( $maybe_unslash( $raw['orig_image_url'] ) ) : '';
+		$video_thumb_url = isset( $raw['video_thumb_url'] ) ? esc_url_raw( $maybe_unslash( $raw['video_thumb_url'] ) ) : '';
+		$slide_cta_text  = isset( $raw['cta_text'] ) ? sanitize_text_field( $maybe_unslash( $raw['cta_text'] ) ) : '';
+		$slide_cta_url   = isset( $raw['cta_url'] ) ? esc_url_raw( $maybe_unslash( $raw['cta_url'] ) ) : '';
+		$raw_cta_style   = isset( $raw['cta_style'] ) ? $maybe_unslash( $raw['cta_style'] ) : 'default';
+		$slide_cta_style = in_array( $raw_cta_style, array( 'default', 'filled', 'outlined', 'pill', 'text' ), true ) ? sanitize_key( $raw_cta_style ) : 'default';
+		$raw_cta_target  = isset( $raw['cta_target'] ) ? $maybe_unslash( $raw['cta_target'] ) : '_blank';
+		$slide_cta_target = in_array( $raw_cta_target, array( '_self', '_blank' ), true ) ? sanitize_key( $raw_cta_target ) : '_blank';
+
+		return array(
+			'rpgp_image_id'      => $slide_id,
+			'rpgp_external_link' => $slide_link,
+			'slide_title'        => $slide_title,
+			'slide_desc'         => $slide_desc,
+			'slide_alt'          => $slide_alt,
+			'slide_type'         => $slide_type,
+			'video_url'          => $slide_video_url,
+			'orig_image_id'      => $orig_image_id,
+			'orig_image_url'     => $orig_image_url,
+			'video_thumb_url'    => $video_thumb_url,
+			'cta_text'           => $slide_cta_text,
+			'cta_url'            => $slide_cta_url,
+			'cta_style'          => $slide_cta_style,
+			'cta_target'         => $slide_cta_target,
+		);
+	}
+
+	/**
+	 * Deletes temporary staging batch options for a specific save session.
+	 *
+	 * @param int    $post_id       Slider post ID.
+	 * @param string $session_id    Sanitized session ID.
+	 * @param int    $total_batches Number of batches to remove.
+	 */
+	private function cleanup_slide_staging_session( $post_id, $session_id, $total_batches ) {
+		$post_id       = absint( $post_id );
+		$session_id    = sanitize_key( $session_id );
+		$total_batches = absint( $total_batches );
+		if ( ! $post_id || empty( $session_id ) ) {
+			return;
+		}
+		for ( $b = 0; $b < $total_batches; $b++ ) {
+			delete_option( '_urisp_sb_' . $post_id . '_' . $session_id . '_' . $b );
+		}
+	}
+
+	/**
+	 * Deletes any leftover slide batch staging options for a slider post.
+	 *
+	 * @param int $post_id Slider post ID.
+	 */
+	public function urisp_on_delete_slider( $post_id ) {
+		global $wpdb;
+		$post_id = absint( $post_id );
+		if ( ! $post_id || 'ris_gallery' !== get_post_type( $post_id ) ) {
+			return;
+		}
+		$like = $wpdb->esc_like( '_urisp_sb_' . $post_id . '_' ) . '%';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cleanup of temporary non-autoloaded staging options.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) );
+	}
+
+	/**
+	 * Records a slide save error notice to display to the current user.
+	 *
+	 * @param string $message Error message.
+	 */
+	private function record_slide_save_error( $message ) {
+		$this->last_slide_save_error = $message;
+		$user_id                     = get_current_user_id();
+		if ( $user_id > 0 ) {
+			set_transient( 'urisp_save_error_' . $user_id, $message, 2 * MINUTE_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * AJAX handler for O(N) chunked slide saving on large galleries / low php.ini environments.
+	 */
+	public function urisp_ajax_save_slides_batch() {
+		check_ajax_referer( 'urisp_save_images', 'images_nonce' );
+
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		if ( ! $post_id || 'ris_gallery' !== get_post_type( $post_id ) || ! urisp_current_user_can( 'manage_urisp_sliders' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Unauthorized or invalid slider ID.', 'ultimate-responsive-image-slider' ) ), 403 );
+		}
+
+		$session_id     = isset( $_POST['session_id'] ) ? substr( sanitize_key( wp_unslash( $_POST['session_id'] ) ), 0, 32 ) : '';
+		$batch_index    = isset( $_POST['batch_index'] ) ? intval( $_POST['batch_index'] ) : -1;
+		$total_batches  = isset( $_POST['total_batches'] ) ? absint( $_POST['total_batches'] ) : 0;
+		$expected_count = isset( $_POST['expected_count'] ) ? absint( $_POST['expected_count'] ) : 0;
+		$is_final       = isset( $_POST['is_final'] ) && '1' === (string) wp_unslash( $_POST['is_final'] );
+
+		if ( empty( $session_id ) || $batch_index < 0 || $total_batches < 1 || $total_batches > 5000 || $batch_index >= $total_batches || $expected_count > 50000 ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid slide batch parameters.', 'ultimate-responsive-image-slider' ) ), 400 );
+		}
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON decoded and every item sanitized via sanitize_slide_item().
+		$raw_json = isset( $_POST['slides_json'] ) ? wp_unslash( $_POST['slides_json'] ) : '';
+		$decoded  = json_decode( $raw_json, true );
+		if ( json_last_error() !== JSON_ERROR_NONE || ! is_array( $decoded ) ) {
+			wp_send_json_error( array( 'message' => __( 'Corrupt slide batch payload.', 'ultimate-responsive-image-slider' ) ), 400 );
+		}
+
+		$user_id            = get_current_user_id();
+		$active_session_key = 'urisp_sb_active_' . $post_id . '_' . $user_id;
+
+		if ( 0 === $batch_index ) {
+			$prev_session = get_transient( $active_session_key );
+			if ( is_array( $prev_session ) && ! empty( $prev_session['session_id'] ) && $prev_session['session_id'] !== $session_id ) {
+				$this->cleanup_slide_staging_session( $post_id, $prev_session['session_id'], isset( $prev_session['total_batches'] ) ? $prev_session['total_batches'] : 0 );
+			}
+		}
+
+		$sanitized_batch = array();
+		foreach ( $decoded as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+			$raw_type = isset( $item['slide_type'] ) ? $item['slide_type'] : 'image';
+			$raw_url  = isset( $item['video_url'] ) ? $item['video_url'] : '';
+			if ( $this->is_disallowed_free_video( $raw_type, $raw_url ) ) {
+				$this->cleanup_slide_staging_session( $post_id, $session_id, $total_batches );
+				delete_transient( $active_session_key );
+				wp_send_json_error( array(
+					'message' => __( 'Only Vimeo video URLs are supported in the Free version. YouTube, Dailymotion and self-hosted videos require Ultimate Responsive Image Slider Pro.', 'ultimate-responsive-image-slider' ),
+				) );
+			}
+			$sanitized_batch[] = $this->sanitize_slide_item( $item, false );
+		}
+
+		update_option( '_urisp_sb_' . $post_id . '_' . $session_id . '_' . $batch_index, $sanitized_batch, false );
+		set_transient(
+			$active_session_key,
+			array(
+				'session_id'    => $session_id,
+				'total_batches' => $total_batches,
+			),
+			HOUR_IN_SECONDS
+		);
+
+		if ( ! $is_final ) {
+			wp_send_json_success( array(
+				'batch_index' => $batch_index,
+				'batch_count' => count( $sanitized_batch ),
+			) );
+		}
+
+		$merged = array();
+		for ( $b = 0; $b < $total_batches; $b++ ) {
+			$chunk = get_option( '_urisp_sb_' . $post_id . '_' . $session_id . '_' . $b, null );
+			if ( ! is_array( $chunk ) ) {
+				$this->cleanup_slide_staging_session( $post_id, $session_id, $total_batches );
+				delete_transient( $active_session_key );
+				wp_send_json_error( array( 'message' => __( 'Missing slide batch during final commit. Existing gallery was not modified.', 'ultimate-responsive-image-slider' ) ), 409 );
+			}
+			foreach ( $chunk as $slide_item ) {
+				$merged[] = $slide_item;
+			}
+		}
+
+		$actual_count = count( $merged );
+		if ( $actual_count !== $expected_count ) {
+			$this->cleanup_slide_staging_session( $post_id, $session_id, $total_batches );
+			delete_transient( $active_session_key );
+			wp_send_json_error( array(
+				/* translators: 1: received slide count, 2: expected slide count */
+				'message' => sprintf( __( 'Slide count mismatch (received %1$d of %2$d). Existing gallery was not modified.', 'ultimate-responsive-image-slider' ), $actual_count, $expected_count ),
+			), 409 );
+		}
+
+		update_post_meta( $post_id, 'ris_all_photos_details', wp_slash( $merged ) );
+		update_post_meta( $post_id, 'ris_total_images_count', $actual_count );
+
+		$this->cleanup_slide_staging_session( $post_id, $session_id, $total_batches );
+		delete_transient( $active_session_key );
+
+		$token = wp_generate_password( 24, false, false );
+		set_transient(
+			'urisp_slides_ok_' . $post_id . '_' . $token,
+			array(
+				'user_id' => $user_id,
+				'count'   => $actual_count,
+			),
+			5 * MINUTE_IN_SECONDS
+		);
+
+		wp_send_json_success( array(
+			'committed' => true,
+			'count'     => $actual_count,
+			'token'     => $token,
+		) );
+	}
+
 	public function urisp_ajax_save_settings() {
 		check_ajax_referer('urisp_ajax_nonce', 'nonce');
 		if (!urisp_current_user_can('manage_urisp_sliders')) {
@@ -721,24 +979,31 @@ class URIS_Free {
 		}
 		
 		$post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
-		if ( ! $post_id ) {
+		if ( ! $post_id || 'ris_gallery' !== get_post_type( $post_id ) ) {
 			wp_send_json_error( 'Invalid post ID' );
 		}
 
 		// Only Vimeo is supported in Free. Reject other URLs with a message
-		// instead of silently downgrading the slide to an image.
-		if ( ! empty( $_POST['rpgp_video_url'] ) && is_array( $_POST['rpgp_video_url'] ) ) {
+		// instead of silently downgrading the slide to an image (check both JSON and legacy POST paths).
+		$skip_slides = isset( $_POST['urisp_skip_slides'] ) && '1' === (string) wp_unslash( $_POST['urisp_skip_slides'] );
+		if ( ! $skip_slides && isset( $_POST['urisp_slides_json'] ) && '' !== (string) $_POST['urisp_slides_json'] ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$decoded_check = json_decode( wp_unslash( $_POST['urisp_slides_json'] ), true );
+			if ( is_array( $decoded_check ) ) {
+				foreach ( $decoded_check as $slide_item ) {
+					if ( is_array( $slide_item ) && $this->is_disallowed_free_video( isset( $slide_item['slide_type'] ) ? $slide_item['slide_type'] : 'image', isset( $slide_item['video_url'] ) ? $slide_item['video_url'] : '' ) ) {
+						wp_send_json_error( array(
+							'message' => __( 'Only Vimeo video URLs are supported in the Free version. YouTube, Dailymotion and self-hosted videos require Ultimate Responsive Image Slider Pro.', 'ultimate-responsive-image-slider' ),
+						) );
+					}
+				}
+			}
+		} elseif ( ! $skip_slides && ! empty( $_POST['rpgp_video_url'] ) && is_array( $_POST['rpgp_video_url'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$posted_video_urls = (array) wp_unslash( $_POST['rpgp_video_url'] );
 			foreach ( $posted_video_urls as $index => $raw_video_url ) {
-				$raw_video_url = esc_url_raw( $raw_video_url );
-				$slide_type    = isset( $_POST['rpgp_slide_type'][ $index ] ) ? sanitize_key( wp_unslash( $_POST['rpgp_slide_type'][ $index ] ) ) : 'image';
-
-				if ( 'video' !== $slide_type || '' === $raw_video_url ) {
-					continue;
-				}
-
-				if ( ! preg_match( '/(?:vimeo\.com\/(?:video\/)?)([0-9]+)/i', $raw_video_url ) ) {
+				$slide_type = isset( $_POST['rpgp_slide_type'][ $index ] ) ? sanitize_key( wp_unslash( $_POST['rpgp_slide_type'][ $index ] ) ) : 'image';
+				if ( $this->is_disallowed_free_video( $slide_type, $raw_video_url ) ) {
 					wp_send_json_error( array(
 						'message' => __( 'Only Vimeo video URLs are supported in the Free version. YouTube, Dailymotion and self-hosted videos require Ultimate Responsive Image Slider Pro.', 'ultimate-responsive-image-slider' ),
 					) );
@@ -746,7 +1011,11 @@ class URIS_Free {
 			}
 		}
 
+		$this->last_slide_save_error = '';
 		$this->risp_add_image_meta_box_save($post_id);
+		if ( ! empty( $this->last_slide_save_error ) ) {
+			wp_send_json_error( array( 'message' => $this->last_slide_save_error ) );
+		}
 		$this->risp_settings_meta_save($post_id);
 		wp_send_json_success(array('message' => 'Settings saved successfully.'));
 	}
@@ -963,61 +1232,101 @@ class URIS_Free {
 		if ( ! isset( $_POST['urisp_images_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['urisp_images_nonce'] ) ), 'urisp_save_images' ) ) return;
 		if ( ! urisp_current_user_can( 'manage_urisp_sliders' ) ) return;
 
-		if(isset($PostID) && isset($_POST['uris-save-action'])) {
-			$TotalImages = 0;
-			if(isset($_POST['rpgp_image_id']))
-			$TotalImages = count($_POST['rpgp_image_id']);
-			$ImagesArray = array();
-			if($TotalImages) {
-				for($i=0; $i < $TotalImages; $i++) {
-					$slide_id = ( isset( $_POST['rpgp_image_id'][$i] ) ) ? absint( $_POST['rpgp_image_id'][$i] ) : 0;
-					$slide_title = isset($_POST['rpgp_image_label'][$i]) ? sanitize_text_field(wp_unslash($_POST['rpgp_image_label'][$i])) : '';
-					$slide_desc = isset($_POST['rpgp_image_desc'][$i]) ? wp_kses_post(wp_unslash($_POST['rpgp_image_desc'][$i])) : '';
-					$slide_link = isset($_POST['rpgp_external_link'][$i]) ? esc_url_raw(wp_unslash($_POST['rpgp_external_link'][$i])) : '';
-					$slide_alt = isset($_POST['rpgp_image_alt'][$i]) ? sanitize_text_field(wp_unslash($_POST['rpgp_image_alt'][$i])) : '';
-					$slide_type = ( isset($_POST['rpgp_slide_type'][$i]) && in_array($_POST['rpgp_slide_type'][$i], array('image', 'video'), true) ) ? sanitize_key($_POST['rpgp_slide_type'][$i]) : 'image';
-					$slide_video_url = isset($_POST['rpgp_video_url'][$i]) ? esc_url_raw(wp_unslash($_POST['rpgp_video_url'][$i])) : '';
-					if ( $slide_type === 'video' ) {
-						// Free version strictly supports Vimeo
-						if ( ! preg_match( '/(?:vimeo\.com\/(?:video\/)?)([0-9]+)/i', $slide_video_url ) ) {
-							$slide_type = 'image';
-							$slide_video_url = '';
-						}
-					}
-					$orig_image_id = isset($_POST['rpgp_orig_image_id'][$i]) ? absint($_POST['rpgp_orig_image_id'][$i]) : $slide_id;
-					$orig_image_url = isset($_POST['rpgp_orig_image_url'][$i]) ? esc_url_raw(wp_unslash($_POST['rpgp_orig_image_url'][$i])) : '';
-					$video_thumb_url = isset($_POST['rpgp_video_thumb_url'][$i]) ? esc_url_raw(wp_unslash($_POST['rpgp_video_thumb_url'][$i])) : '';
-					$slide_cta_text = isset($_POST['rpgp_cta_text'][$i]) ? sanitize_text_field(wp_unslash($_POST['rpgp_cta_text'][$i])) : '';
-					$slide_cta_url = isset($_POST['rpgp_cta_url'][$i]) ? esc_url_raw(wp_unslash($_POST['rpgp_cta_url'][$i])) : '';
-					$slide_cta_style = ( isset($_POST['rpgp_cta_style'][$i]) && in_array($_POST['rpgp_cta_style'][$i], array('default', 'filled', 'outlined', 'pill', 'text'), true) ) ? sanitize_key($_POST['rpgp_cta_style'][$i]) : 'default';
-					$slide_cta_target = ( isset($_POST['rpgp_cta_target'][$i]) && in_array($_POST['rpgp_cta_target'][$i], array('_self', '_blank'), true) ) ? sanitize_key($_POST['rpgp_cta_target'][$i]) : '_blank';
+		if ( ! isset( $PostID ) || ! isset( $_POST['uris-save-action'] ) ) {
+			return;
+		}
 
-					$ImagesArray[] = array(
-						'rpgp_image_id'      => $slide_id,
-						'rpgp_external_link' => $slide_link,
-						'slide_title'        => $slide_title,
-						'slide_desc'         => $slide_desc,
-						'slide_alt'          => $slide_alt,
-						'slide_type'         => $slide_type,
-						'video_url'          => $slide_video_url,
-						'orig_image_id'      => $orig_image_id,
-						'orig_image_url'     => $orig_image_url,
-						'video_thumb_url'    => $video_thumb_url,
-						'cta_text'           => $slide_cta_text,
-						'cta_url'            => $slide_cta_url,
-						'cta_style'          => $slide_cta_style,
-						'cta_target'         => $slide_cta_target,
-					);
+		// 1. Settings-only live preview refresh explicitly skips slide persistence.
+		if ( isset( $_POST['urisp_skip_slides'] ) && '1' === (string) wp_unslash( $_POST['urisp_skip_slides'] ) ) {
+			return;
+		}
 
-				}
-				update_post_meta($PostID, 'ris_all_photos_details', $ImagesArray);
-				update_post_meta($PostID, 'ris_total_images_count', $TotalImages);
-			} else {
-				$TotalImages = 0;
-				update_post_meta($PostID, 'ris_total_images_count', $TotalImages);
-				$ImagesArray = array();
-				update_post_meta($PostID, 'ris_all_photos_details', $ImagesArray);
+		$has_expected_count = isset( $_POST['urisp_slides_expected_count'] ) && '' !== (string) wp_unslash( $_POST['urisp_slides_expected_count'] );
+		$expected_count     = $has_expected_count ? absint( wp_unslash( $_POST['urisp_slides_expected_count'] ) ) : -1;
+
+		// 2. Chunked AJAX batch commit token: slides already validated & saved atomically.
+		$committed_token = isset( $_POST['urisp_slides_committed_token'] ) ? preg_replace( '/[^a-zA-Z0-9]/', '', sanitize_text_field( wp_unslash( $_POST['urisp_slides_committed_token'] ) ) ) : '';
+		if ( '' !== $committed_token ) {
+			$token_key  = 'urisp_slides_ok_' . absint( $PostID ) . '_' . $committed_token;
+			$token_data = get_transient( $token_key );
+			if ( is_array( $token_data ) && isset( $token_data['user_id'] ) && (int) $token_data['user_id'] === get_current_user_id() ) {
+				delete_transient( $token_key );
+				return;
 			}
+			$this->record_slide_save_error( __( 'Slide save session expired before finalizing. Your existing gallery was NOT modified. Please try saving again.', 'ultimate-responsive-image-slider' ) );
+			return;
+		}
+
+		// 3. Single JSON payload path (reduces 15 x N input vars down to 1 var).
+		if ( isset( $_POST['urisp_slides_json'] ) && '' !== (string) $_POST['urisp_slides_json'] ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON decoded and every item sanitized via sanitize_slide_item().
+			$decoded = json_decode( wp_unslash( $_POST['urisp_slides_json'] ), true );
+			if ( json_last_error() !== JSON_ERROR_NONE || ! is_array( $decoded ) ) {
+				$this->record_slide_save_error( __( 'Slides data could not be decoded (likely truncated by server post_max_size). Your existing gallery was NOT modified.', 'ultimate-responsive-image-slider' ) );
+				return;
+			}
+
+			$decoded_count = count( $decoded );
+			if ( $has_expected_count && $decoded_count !== $expected_count ) {
+				$this->record_slide_save_error(
+					/* translators: 1: received slide count, 2: expected slide count */
+					sprintf( __( 'Slide save truncated (received %1$d of %2$d slides). Your existing gallery was NOT modified.', 'ultimate-responsive-image-slider' ), $decoded_count, $expected_count )
+				);
+				return;
+			}
+
+			$ImagesArray = array();
+			foreach ( $decoded as $item ) {
+				if ( is_array( $item ) ) {
+					$ImagesArray[] = $this->sanitize_slide_item( $item, false );
+				}
+			}
+			update_post_meta( $PostID, 'ris_all_photos_details', wp_slash( $ImagesArray ) );
+			update_post_meta( $PostID, 'ris_total_images_count', count( $ImagesArray ) );
+			return;
+		}
+
+		// 4. Legacy POST array fallback (for cached tabs / older admin JS).
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized per-item in sanitize_slide_item() with $unslash = true.
+		$legacy_ids  = ( isset( $_POST['rpgp_image_id'] ) && is_array( $_POST['rpgp_image_id'] ) ) ? $_POST['rpgp_image_id'] : array();
+		$TotalImages = count( $legacy_ids );
+
+		if ( $has_expected_count && $TotalImages !== $expected_count ) {
+			$this->record_slide_save_error(
+				/* translators: 1: received slide count, 2: expected slide count */
+				sprintf( __( 'Slide save truncated by PHP max_input_vars (received %1$d of %2$d slides). Your existing gallery was NOT modified.', 'ultimate-responsive-image-slider' ), $TotalImages, $expected_count )
+			);
+			return;
+		}
+
+		$ImagesArray = array();
+		if ( $TotalImages ) {
+			for ( $i = 0; $i < $TotalImages; $i++ ) {
+				// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every field is unslashed and sanitized inside sanitize_slide_item().
+				$raw_item = array(
+					'rpgp_image_id'      => isset( $_POST['rpgp_image_id'][ $i ] ) ? $_POST['rpgp_image_id'][ $i ] : 0,
+					'slide_title'        => isset( $_POST['rpgp_image_label'][ $i ] ) ? $_POST['rpgp_image_label'][ $i ] : '',
+					'slide_desc'         => isset( $_POST['rpgp_image_desc'][ $i ] ) ? $_POST['rpgp_image_desc'][ $i ] : '',
+					'rpgp_external_link' => isset( $_POST['rpgp_external_link'][ $i ] ) ? $_POST['rpgp_external_link'][ $i ] : '',
+					'slide_alt'          => isset( $_POST['rpgp_image_alt'][ $i ] ) ? $_POST['rpgp_image_alt'][ $i ] : '',
+					'slide_type'         => isset( $_POST['rpgp_slide_type'][ $i ] ) ? $_POST['rpgp_slide_type'][ $i ] : 'image',
+					'video_url'          => isset( $_POST['rpgp_video_url'][ $i ] ) ? $_POST['rpgp_video_url'][ $i ] : '',
+					'orig_image_id'      => isset( $_POST['rpgp_orig_image_id'][ $i ] ) ? $_POST['rpgp_orig_image_id'][ $i ] : 0,
+					'orig_image_url'     => isset( $_POST['rpgp_orig_image_url'][ $i ] ) ? $_POST['rpgp_orig_image_url'][ $i ] : '',
+					'video_thumb_url'    => isset( $_POST['rpgp_video_thumb_url'][ $i ] ) ? $_POST['rpgp_video_thumb_url'][ $i ] : '',
+					'cta_text'           => isset( $_POST['rpgp_cta_text'][ $i ] ) ? $_POST['rpgp_cta_text'][ $i ] : '',
+					'cta_url'            => isset( $_POST['rpgp_cta_url'][ $i ] ) ? $_POST['rpgp_cta_url'][ $i ] : '',
+					'cta_style'          => isset( $_POST['rpgp_cta_style'][ $i ] ) ? $_POST['rpgp_cta_style'][ $i ] : 'default',
+					'cta_target'         => isset( $_POST['rpgp_cta_target'][ $i ] ) ? $_POST['rpgp_cta_target'][ $i ] : '_blank',
+				);
+				// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				$ImagesArray[] = $this->sanitize_slide_item( $raw_item, true );
+			}
+			update_post_meta( $PostID, 'ris_all_photos_details', wp_slash( $ImagesArray ) );
+			update_post_meta( $PostID, 'ris_total_images_count', count( $ImagesArray ) );
+		} else {
+			update_post_meta( $PostID, 'ris_total_images_count', 0 );
+			update_post_meta( $PostID, 'ris_all_photos_details', $ImagesArray );
 		}
 	}
 	
@@ -1440,6 +1749,19 @@ class URIS_Free {
 	 * Admin notice after duplicating a slider
 	 */
 	public function urisp_admin_notices() {
+		$user_id = get_current_user_id();
+		if ( $user_id > 0 ) {
+			$save_error = get_transient( 'urisp_save_error_' . $user_id );
+			if ( ! empty( $save_error ) ) {
+				delete_transient( 'urisp_save_error_' . $user_id );
+				?>
+				<div class="notice notice-error is-dismissible">
+					<p><strong><?php echo esc_html( $save_error ); ?></strong></p>
+				</div>
+				<?php
+			}
+		}
+
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only status flag after redirect.
 		if ( isset( $_GET['urisp_duplicated'] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only status flag after redirect.

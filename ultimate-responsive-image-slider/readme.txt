@@ -5,7 +5,7 @@ Tags: slider, image slider, responsive slider, photo gallery, carousel
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.4
+Stable tag: 4.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ultimate-responsive-image-slider
@@ -218,6 +218,13 @@ The Free version includes Layout 3 (bottom thumbnail slider), Vimeo videos, resp
 
 == Changelog ==
 
+= 4.0.5 =
+* Release date: December 28, 2026
+* Enhancement: Upgraded slide saving to support **2,000–3,000+ images on low `php.ini` servers** (`max_input_vars = 1000`, low `post_max_size` / `memory_limit`) using a single JSON payload (`urisp_slides_json`) for galleries up to 200 slides / 250 KB and O(N) chunked AJAX batch staging (`urisp_save_slides_batch`, default 150 slides/chunk with `urisp_save_batch_size` filter) with automatic chunk-size halving on `413`/`500`/`504`/timeout errors and a progress overlay.
+* Reliability & Backward Compatibility: Preserved `ris_all_photos_details` and `ris_total_images_count` post meta schema with legacy `rpgp_image_id[]` fallback, atomic commit verification via single-use user-bound commit tokens, truncation safety guards that abort without overwriting existing galleries (with admin error notices), and `wp_slash()` protection so literal backslashes survive `update_post_meta()`.
+* Fix: Decoupled Live Preview saving (`urisp_reload_preview()`) from raw per-slide POST inputs; settings-only refreshes send `urisp_skip_slides=1` so previews never touch or truncate saved slides, while modified slides save via JSON or chunked batches with full Vimeo-only validation preserved.
+* Performance & Cleanup: Added `_prime_post_caches()` in `admin/settings.php` to avoid N+1 attachment/meta queries on large galleries, fixed the `ris_all_photos_details` operator-precedence check on load, and added automatic staging option cleanup (`_urisp_sb_*`) after commit and on slider deletion (`before_delete_post`).
+
 = 4.0.4 =
 * Release date: December 9, 2026
 * Feature: Added eye-catching **Live Demo** buttons to all 5 Slider Layout cards in **General & Layout** linking directly to each layout's live demo on `wpfrank.com`, and hid the redundant top-left radio circle on the active layout card.
@@ -350,6 +357,9 @@ For the complete changelog of earlier versions, please visit our [website](https
 ---
 
 == Upgrade Notice ==
+
+= 4.0.5 =
+Recommended update: adds scalable JSON + chunked AJAX slide saving for 2,000–3,000+ images on low php.ini limits, truncation safety guards, decoupled Live Preview saving, and faster large-gallery loading. 100% backward compatible.
 
 = 4.0.4 =
 Recommended update: adds Live Demo buttons to all Slider Layout cards, fixes Full Width slider alignment & horizontal scrollbar on Block Themes, fixes caption box border spacing & title-only padding, fixes modal Video Type default to Vimeo, updates Tested up to 7.2, and polishes admin CSS.

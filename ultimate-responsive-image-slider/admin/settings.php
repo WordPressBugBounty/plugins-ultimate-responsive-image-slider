@@ -183,6 +183,9 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
     <div id="uris-container" class="uris-container" style="width:100%;">
         <?php wp_nonce_field('urisp_save_images', 'urisp_images_nonce'); ?>
         <input type="hidden" id="uris-save-action" name="uris-save-action" value="uris-save-settings">
+        <input type="hidden" id="urisp_slides_json" name="urisp_slides_json" value="">
+        <input type="hidden" id="urisp_slides_expected_count" name="urisp_slides_expected_count" value="">
+        <input type="hidden" id="urisp_slides_committed_token" name="urisp_slides_committed_token" value="">
         
         <ul id="uris-slides-container" class="clearfix SortSlides urisp-imagebox">
             <?php
@@ -190,14 +193,23 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
             $TotalImages = 0;
             $slide_link = "";
             /* load saved photos into urisp */
-            if($RISP_AllPhotosDetails = get_post_meta( $post->ID, 'ris_all_photos_details', false) != false) {
-                $RISP_AllPhotosDetails = get_post_meta( $post->ID, 'ris_all_photos_details', true);
-                
+            $RISP_AllPhotosDetails = get_post_meta( $post->ID, 'ris_all_photos_details', true );
+            if ( ! empty( $RISP_AllPhotosDetails ) && is_array( $RISP_AllPhotosDetails ) ) {
                 $TotalImages = count($RISP_AllPhotosDetails);
-                
                 if($TotalImages) {
-                    if(is_array($RISP_AllPhotosDetails)){
-                        foreach($RISP_AllPhotosDetails as $RISP_SinglePhotoDetails) {
+                    // Prime post and attachment meta caches once to avoid N+1 queries on large galleries (2k-3k+ slides).
+                    if ( function_exists( '_prime_post_caches' ) ) {
+                        $prime_ids = array();
+                        foreach ( $RISP_AllPhotosDetails as $pd_item ) {
+                            if ( isset( $pd_item['rpgp_image_id'] ) && $pd_item['rpgp_image_id'] ) {
+                                $prime_ids[] = absint( $pd_item['rpgp_image_id'] );
+                            }
+                        }
+                        if ( ! empty( $prime_ids ) ) {
+                            _prime_post_caches( array_values( array_unique( $prime_ids ) ), false, true );
+                        }
+                    }
+                    foreach($RISP_AllPhotosDetails as $RISP_SinglePhotoDetails) {
                             
                             $slide_id = $RISP_SinglePhotoDetails['rpgp_image_id'];
                             $attachment = get_post( $slide_id ); // get all slide details
@@ -260,7 +272,6 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                         } // end of for each
                     }
                 }
-            }
             ?>
         </ul>
     </div>
@@ -279,6 +290,8 @@ if ( ! function_exists( 'urisp_toggle_html' ) ) {
                 return (jQuery(b).data('position')) < (jQuery(a).data('position')) ? 1 : -1;
             }
         }
+        window.urisp_slides_dirty = true;
+        window.urisp_form_is_dirty = true;
         if (typeof window.urisp_schedule_preview_reload === 'function') {
             window.urisp_schedule_preview_reload();
         }
@@ -3034,6 +3047,7 @@ jQuery(document).ready(function($) {
             activeSlideLi.find('.urisp-slide-cta-badge').remove();
         }
 
+        window.urisp_slides_dirty = true;
         window.urisp_form_is_dirty = true;
         if (typeof urisp_form_is_dirty !== 'undefined') {
             urisp_form_is_dirty = true;
@@ -3120,6 +3134,7 @@ jQuery(document).ready(function($) {
 
                     $('#urisp-revert-video-thumb-btn').css('display', 'inline-flex');
                     $('#urisp-video-fetch-status').text('✓ ' + data.message).css({'color': '#16a34a', 'display': 'inline-block'});
+                    window.urisp_slides_dirty = true;
                     window.urisp_form_is_dirty = true;
                 } else if (response.data && response.data.is_pro_feature) {
                     $btn.prop('disabled', false).html(origHtml);
@@ -3158,6 +3173,7 @@ jQuery(document).ready(function($) {
         $('#urisp-revert-video-thumb-btn').hide();
         $('#urisp-modal-thumb-badge').hide();
         $('#urisp-video-fetch-status').text('<?php esc_attr_e("Reverted to original uploaded image.", 'ultimate-responsive-image-slider'); ?>').css({'color': '#4f46e5', 'display': 'inline-block'});
+        window.urisp_slides_dirty = true;
         window.urisp_form_is_dirty = true;
     });
 
@@ -3226,6 +3242,7 @@ jQuery(document).ready(function($) {
 
         $('#urisp-revert-video-thumb-btn').css('display', 'inline-flex');
         $('#urisp-video-fetch-status').text('✓ <?php esc_attr_e("Cover thumbnail loaded from", 'ultimate-responsive-image-slider'); ?> ' + provider + '!').css({'color': '#16a34a', 'display': 'inline-block'});
+        window.urisp_slides_dirty = true;
         window.urisp_form_is_dirty = true;
     }
 

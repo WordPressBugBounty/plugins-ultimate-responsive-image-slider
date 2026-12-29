@@ -41,6 +41,8 @@ jQuery(function(jQuery) {
 						});
 						ui.item.removeClass('urisp-dragging');
 						ui.item[0].style.removeProperty('width');
+						window.urisp_slides_dirty = true;
+						window.urisp_form_is_dirty = true;
 						if (typeof window.urisp_schedule_preview_reload === 'function') {
 							window.urisp_schedule_preview_reload();
 						}
@@ -58,6 +60,8 @@ jQuery(function(jQuery) {
 				var doDelete = function() {
 					$slide.fadeOut(350, function() {
 						jQuery(this).remove();
+						window.urisp_slides_dirty = true;
+						window.urisp_form_is_dirty = true;
 						uris_slider.updateBulkDeleteUI();
 						if (typeof window.urisp_schedule_preview_reload === 'function') {
 							window.urisp_schedule_preview_reload();
@@ -200,6 +204,8 @@ jQuery(function(jQuery) {
 					$checked.each(function() {
 						jQuery(this).closest('.uris-slide').fadeOut(350, function() {
 							jQuery(this).remove();
+							window.urisp_slides_dirty = true;
+							window.urisp_form_is_dirty = true;
 							uris_slider.updateBulkDeleteUI();
 							if (typeof window.urisp_schedule_preview_reload === 'function') {
 								window.urisp_schedule_preview_reload();
@@ -296,6 +302,8 @@ jQuery(function(jQuery) {
 
 				var doDeleteAll = function() {
 					uris_slider.admin_thumb_ul.empty();
+					window.urisp_slides_dirty = true;
+					window.urisp_form_is_dirty = true;
 					uris_slider.updateBulkDeleteUI();
 					if (typeof window.urisp_schedule_preview_reload === 'function') {
 						window.urisp_schedule_preview_reload();
@@ -345,6 +353,8 @@ jQuery(function(jQuery) {
 			};
 			jQuery.post(ajaxurl, data, function(response) {
 				uris_slider.admin_thumb_ul.append(response);
+				window.urisp_slides_dirty = true;
+				window.urisp_form_is_dirty = true;
 				cb();
 			});
 		},
@@ -362,6 +372,8 @@ jQuery(function(jQuery) {
 
 			jQuery.post(ajaxurl, data, function(response) {
 				uris_slider.admin_thumb_ul.append(response);
+				window.urisp_slides_dirty = true;
+				window.urisp_form_is_dirty = true;
 				if (typeof window.urisp_schedule_preview_reload === 'function') {
 					window.urisp_schedule_preview_reload();
 				}
@@ -395,6 +407,8 @@ jQuery(function(jQuery) {
 				success: function(response) {
 					if (response.success) {
 						uris_slider.admin_thumb_ul.append(response.data.html);
+						window.urisp_slides_dirty = true;
+						window.urisp_form_is_dirty = true;
 						if (typeof window.urisp_schedule_preview_reload === 'function') {
 							window.urisp_schedule_preview_reload();
 						}
